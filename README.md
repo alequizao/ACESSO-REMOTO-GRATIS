@@ -35,10 +35,29 @@ criptografado de ponta a ponta com o código do seu grupo.
 
 *Telas com dados fictícios.*
 
+## 📱 Acesso remoto: controle outros PCs pelo celular ou navegador
+
+Abra **[alequizao.com/remoto/web](https://alequizao.com/remoto/web/)**, digite o código do grupo e toque no PC.
+Funciona no 4G ou no Wi-Fi, sem instalar nada no celular. O código vira a chave de criptografia no próprio navegador e nunca é enviado.
+
+| 1. Digite o código | 2. Escolha o PC | 3. Controle a tela |
+|:---:|:---:|:---:|
+| <img src="docs/img/remoto-codigo.png" width="260" alt="Digitando o código do grupo no celular"> | <img src="docs/img/remoto-lista.png" width="260" alt="Lista dos PCs online do grupo"> | <img src="docs/img/remoto-celular.png" width="260" alt="Tela do PC001 controlada pelo celular"> |
+
+| Celular deitado | Zoom para ler letras pequenas |
+|:---:|:---:|
+| <img src="docs/img/remoto-deitado.png" width="520" alt="Acesso remoto com o celular deitado"> | <img src="docs/img/remoto-zoom.png" width="260" alt="Zoom na tela remota"> |
+
+| Pelo navegador de outro computador |
+|:---:|
+| <img src="docs/img/remoto-navegador.png" width="760" alt="Acesso remoto ao PC001 pelo navegador de outro computador"> |
+
+Toque = clique · segurar = botão direito · arrastar = arrastar · dois dedos = rolar ou zoom · ⌨ abre o teclado (com acentos) · barra com Ctrl, Alt, Shift, Win, Esc, Tab e setas.
+
 ## ✨ O que ele faz
 
 - **Um mouse para vários PCs** — leve o ponteiro até a borda da tela e ele passa para o PC do lado; o teclado vai junto (estilo Mouse Without Borders / Synergy).
-- **Acesso remoto** — veja e controle a tela de outro PC do grupo, com qualidade que se ajusta à conexão. Quem está no PC controlado retoma a vez na hora.
+- **Acesso remoto** — veja e controle a tela de outro PC do grupo, com qualidade que se ajusta à conexão. Quem está no PC controlado retoma a vez na hora. Também **pelo celular ou navegador**, em [alequizao.com/remoto/web](https://alequizao.com/remoto/web/).
 - **Copiar e colar entre PCs** — textos e imagens: Ctrl+C num PC, Ctrl+V em outro.
 - **Envio de arquivos** — a pasta `Downloads\Alequizão Remoto` tem uma pasta para cada PC e fica espelhada nos dois lados: criar, alterar, renomear, mover e apagar (vai para a Lixeira do outro PC). Também dá para arrastar arquivos para cima do PC na tela.
 - **Pela internet** — PCs em lugares diferentes se acham sozinhos: primeiro tenta a ligação direta; se não der, usa uma ponte que só repassa dados cifrados.

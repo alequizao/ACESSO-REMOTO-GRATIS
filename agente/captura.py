@@ -27,7 +27,9 @@ class Qualidade:
     # resolução sempre cheia: o usuário precisa LER a tela remota. Em rede lenta cai a taxa de quadros, não a nitidez.
     ESCALAS = (1.0,)
 
-    def __init__(self, q=80, *, q_min=60, q_max=90, lento_ms=120.0, rapido_ms=50.0, calmo=8):
+    def __init__(self, q=80, *, q_min=60, q_max=90, lento_ms=120.0, rapido_ms=50.0, calmo=8, escalas=None):
+        if escalas:
+            self.ESCALAS = tuple(escalas)  # navegador pela internet (1.5.1): pode reduzir a imagem
         self.q, self.q_min, self.q_max = q, q_min, q_max
         self.nivel = 0  # índice em ESCALAS
         self.lento_ms, self.rapido_ms, self.calmo = lento_ms, rapido_ms, calmo
@@ -339,10 +341,17 @@ class Codificador:
     def __init__(self):
         self.anterior = None
 
-    def proximo(self, largura, altura, passo, bgra, qualidade, cheio=False):
-        """→ None (nada mudou) | ("Q", 0, 0, w, h, jpeg) | ("R", x, y, w, h, jpeg)."""
+    def proximo(self, largura, altura, passo, bgra, qualidade, cheio=False, escala=1.0, sub=0):
+        """→ None (nada mudou) | ("Q", 0, 0, w, h, jpeg) | ("R", x, y, w, h, jpeg).
+
+        `escala` < 1 reduz a imagem (coordenadas já na escala); `sub`=2 é 4:2:0 (menor, para o celular)."""
         from PIL import Image, ImageChops
-        img = Image.frombuffer("RGB", (largura, altura), bgra, "raw", "BGRX", passo, 1).copy()
+        img = Image.frombuffer("RGB", (largura, altura), bgra, "raw", "BGRX", passo, 1)
+        if escala < 0.999:
+            largura, altura = max(16, int(largura * escala)), max(16, int(altura * escala))
+            img = img.resize((largura, altura), Image.Resampling.BILINEAR, reducing_gap=2.0)
+        else:
+            img = img.copy()
         ant, self.anterior = self.anterior, img
         caixa = None
         if not cheio and ant is not None and ant.size == img.size:
@@ -358,7 +367,7 @@ class Codificador:
                 caixa = (x0, y0, x1, y1)
         parte = img if caixa is None else img.crop(caixa)
         saida = io.BytesIO()
-        parte.save(saida, "JPEG", quality=int(qualidade), optimize=False, subsampling=0)
+        parte.save(saida, "JPEG", quality=int(qualidade), optimize=False, subsampling=sub)
         if caixa is None:
             return ("Q", 0, 0, largura, altura, saida.getvalue())
         return ("R", caixa[0], caixa[1], caixa[2] - caixa[0], caixa[3] - caixa[1], saida.getvalue())

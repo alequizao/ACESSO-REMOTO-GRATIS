@@ -14,7 +14,9 @@ TIPOS = {"oi", "ola", "bate", "entra", "mov", "bot", "roda", "tecla", "saiu", "s
          # pastas compartilhadas e área de transferência (1.4.0)
          "arq", "clip",
          # espelho completo das pastas (1.4.1): apagar (Lixeira) e mover/renomear
-         "apaga", "move"}
+         "apaga", "move",
+         # acesso pelo navegador do celular (1.5.0): texto digitado no teclado do celular
+         "texto"}
 _CAB_IMAGEM = struct.Struct(">IHH")
 
 

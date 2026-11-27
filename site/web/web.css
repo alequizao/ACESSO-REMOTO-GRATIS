@@ -1,0 +1,46 @@
+/* Alequizão Remoto · acesso pelo navegador — desenvolvido por Alequizão (instagram.com/alequizao) */
+:root{--azul:#2563EB;--fundo:#F3F4F6;--card:#fff;--txt:#111827;--sub:#6B7280;--linha:#E5E7EB;--verde:#16A34A;--verm:#DC2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,Poppins,system-ui,-apple-system,sans-serif;background:var(--fundo);color:var(--txt)}
+[hidden]{display:none!important}
+.tela{min-height:100%;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;justify-content:center;align-items:flex-start}
+.caixa{width:100%;max-width:440px;background:var(--card);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06);padding:22px 18px;margin-top:4vh}
+.marca{display:flex;gap:12px;align-items:center;margin-bottom:18px}.marca img{width:52px;height:52px;border-radius:12px}
+.marca h1{font-size:21px;margin:0}.marca p{margin:2px 0 0;color:var(--sub);font-size:14px}
+label{display:block;font-weight:600;margin:6px 0}
+.campo{display:flex;gap:6px}
+input[type=password],input[type=text]{flex:1;min-width:0;font-size:17px;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;outline:none;background:#fff;color:var(--txt)}
+input:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.olho{border:1.5px solid var(--linha);background:#fff;border-radius:12px;width:48px;font-size:18px;cursor:pointer}
+.marcar{font-weight:400;display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--sub)}
+.btn{width:100%;border:0;border-radius:12px;background:var(--azul);color:#fff;font-size:17px;font-weight:600;padding:13px;cursor:pointer;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6}
+.btn-sec{border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--txt);cursor:pointer}
+.msg{min-height:1.3em;margin:10px 0 0;font-size:15px}.msg.erro{color:var(--verm)}.msg.ok{color:var(--verde)}
+.nota{color:var(--sub);font-size:14px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}.links a,.cred a{color:var(--azul);font-weight:600}
+.cred{text-align:center;font-size:13px;margin:16px 0 0}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.topo h2{margin:0;font-size:20px}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lista button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--linha);background:#fff;border-radius:14px;padding:14px;font-size:17px;cursor:pointer;color:var(--txt)}
+.lista button:active{background:#EFF6FF}
+.lista .pc{font-size:26px}.lista .n{flex:1;font-weight:600;overflow-wrap:anywhere}.lista .on{font-size:13px;color:var(--verde);font-weight:600;white-space:nowrap}
+.lista .on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-right:6px}
+
+/* tela remota */
+.tela.escura{background:#0B1220;color:#fff;padding:0;display:flex;flex-direction:column;height:100%;height:100dvh;min-height:0;position:fixed;inset:0;align-items:stretch;justify-content:flex-start}
+.barra{display:flex;align-items:center;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));background:#111827}
+.barra button{background:#1F2937;color:#fff;border:0;border-radius:10px;min-width:42px;height:40px;font-size:18px;cursor:pointer}
+.barra button:active,.barra button.ativo{background:var(--azul)}
+.barra .nome{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.barra .nome b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.barra .nome span{font-size:12px;color:#9CA3AF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#palco{flex:1;position:relative;overflow:hidden;touch-action:none;background:#000}
+#cv{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:auto;touch-action:none;cursor:default}
+#aviso-r{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(17,24,39,.92);padding:14px 18px;border-radius:12px;max-width:86%;text-align:center;font-size:15px}
+.teclas{display:flex;gap:6px;overflow-x:auto;padding:6px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#111827;scrollbar-width:none}
+.teclas::-webkit-scrollbar{display:none}
+.teclas button{flex:0 0 auto;background:#1F2937;color:#fff;border:0;border-radius:9px;padding:0 12px;height:38px;font-size:14px;font-weight:600;cursor:pointer}
+.teclas button:active{background:#374151}.teclas button.preso{background:var(--azul)}
+#entrada{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90%;text-align:center;z-index:9;box-shadow:0 4px 16px rgba(0,0,0,.3)}

@@ -1,6 +1,6 @@
 // Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao)
 'use strict';
-var VERSAO = '1.4.1';
+var VERSAO = '1.5.1';
 var $ = function (id) { return document.getElementById(id); };
 var estado = null, arrastando = null, arrastandoArq = 0, enviandoArq = {}, falhas = 0, codigoEditado = false, recarregando = false, avisouAtualizando = '';
 

@@ -27,10 +27,15 @@ fi
 for f in agente/web/*.js; do sed -i -E "s/var VERSAO = '[0-9.]+'/var VERSAO = '$V'/" "$f"; done
 for f in agente/web/*.html; do sed -i -E "s/\?v=[0-9]+\.[0-9]+\.[0-9]+/?v=$V/g" "$f"; done
 sed -i -E "s/var VERSAO='[0-9.]+'/var VERSAO='$V'/; s/\?v=[0-9]+\.[0-9]+\.[0-9]+/?v=$V/g; s/versão [0-9]+\.[0-9]+\.[0-9]+ ·/versão $V ·/; s/\"softwareVersion\":\"[0-9.]+\"/\"softwareVersion\":\"$V\"/" site/index.html
+# acesso pelo celular/navegador (1.5.0): versão da página, cache-buster e versao.json
+sed -i -E "s/var VERSAO = '[0-9.]+'/var VERSAO = '$V'/" site/web/web.js
+sed -i -E "s/(teclas|web)\.(js|css)\?v=[0-9]+\.[0-9]+\.[0-9]+/\1.\2?v=$V/g; s/\"softwareVersion\":\"[0-9.]+\"/\"softwareVersion\":\"$V\"/" site/web/index.html
+printf '{"versao":"%s"}\n' "$V" > site/web/versao.json
 
 P 5 "conferindo o código (py_compile, node --check)"
 for f in agente/*.py; do python3 -m py_compile "$f"; done
 for f in agente/web/*.js; do node --check "$f"; done
+for f in site/web/*.js; do node --check "$f"; done
 php -l site/api/encontro.php >/dev/null; php -l site/api/sinc.php >/dev/null
 
 P 10 "testes (pytest)"
@@ -48,6 +53,12 @@ cp agente/*.py "$NOVO/"; cp agente/web/*.{html,js,css,png,ico} "$NOVO/web/"
     -not -path './__pycache__/*' | sed 's#^\./##' | sort ) > "$NOVO.lista"
 rm -rf "$W/agente.velho"; [ -d "$W/agente" ] && mv "$W/agente" "$W/agente.velho"; mv "$NOVO" "$W/agente"; rm -rf "$W/agente.velho"
 cp site/api/encontro.php site/api/sinc.php "$W/api/"; cp site/_dados/.htaccess "$W/_dados/"; cp site/.htaccess "$W/.htaccess"; cp site/sitemap.xml site/llms.txt "$W/"; python3 docs/gerar_manual.py "$V" >/dev/null && mkdir -p "$W/manual/img" && cp site/manual/index.html "$W/manual/" && cp site/manual/img/*.png "$W/manual/img/"; mkdir -p "$WV"; cp site/mouse.htaccess "$WV/.htaccess"
+mkdir -p "$W/web"; cp site/web/* "$W/web/"
+# ponte da VPS (PCs pela internet + WebSocket do navegador): só reinicia se mudou
+PD=/opt/alequizao-mouse-ponte
+if ! cmp -s ponte/ponte_servidor.py "$PD/ponte_servidor.py"; then
+  cp ponte/ponte_servidor.py "$PD/ponte_servidor.py"; systemctl restart alequizao-mouse-ponte; echo "        ponte atualizada e reiniciada"
+fi
 cp pacote/dist/Alequizao-Mouse-Instalador.exe "$W/Alequizao-Mouse-Instalador.exe.tmp"; mv "$W/Alequizao-Mouse-Instalador.exe.tmp" "$W/Alequizao-Mouse-Instalador.exe"
 TAM_MB=$(python3 -c "import os;print(round(os.path.getsize('pacote/dist/Alequizao-Mouse-Instalador.exe')/1048576))")
 sed -E "s/versão $V · [0-9]+ MB/versão $V · $TAM_MB MB/" site/index.html > "$W/index.html.tmp"; mv "$W/index.html.tmp" "$W/index.html"
@@ -75,6 +86,8 @@ for j in versao.json manifesto.json; do
 done
 c=$(curl -s -o /dev/null -w '%{http_code}' "https://alequizao.com/remoto/Alequizao-Mouse-Instalador.exe?v=$V"); echo "        instalador: $c"; [ "$c" = 200 ] || ok=0
 c=$(curl -s -o /dev/null -w '%{http_code}' "https://alequizao.com/remoto/agente/mouse.py?v=$V"); echo "        agente/mouse.py: $c"; [ "$c" = 200 ] || ok=0
+vv=$(curl -s "https://alequizao.com/remoto/web/versao.json?t=$(date +%s)" | python3 -c "import json,sys;print(json.load(sys.stdin)['versao'])" 2>/dev/null); echo "        web/versao.json: $vv"; [ "$vv" = "$V" ] || ok=0
+systemctl is-active -q alequizao-mouse-ponte && echo "        ponte: ativa" || { echo "        ponte: PARADA"; ok=0; }
 [ $ok = 1 ] || { echo "ERRO: algo não está no ar como esperado"; exit 1; }
 
 P 95 "e-mail de aviso"
@@ -91,6 +104,7 @@ m.set_content(f'''Nova versão {v} do Alequizão Remoto publicada.
 
 Página: https://alequizao.com/remoto/
 Instalador Windows ({tam} MB): https://alequizao.com/remoto/Alequizao-Mouse-Instalador.exe?v={v}
+Pelo celular/navegador: https://alequizao.com/remoto/web/
 
 Atualização forçada: os PCs já instalados baixam, conferem (sha256) e reiniciam sozinhos em até 2 minutos
 (os que ainda estão na 1.0.0 conferem a cada 10 minutos). A tela do Alequizão Remoto recarrega sozinha.

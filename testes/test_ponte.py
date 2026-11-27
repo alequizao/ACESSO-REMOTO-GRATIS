@@ -83,3 +83,57 @@ async def test_controle_remoto_pela_ponte(ponte):
         await cli.fechar()
     finally:
         await srv.parar()
+
+
+async def test_navegador_pelo_websocket(ponte):
+    """1.5.0: o celular disca pela porta WebSocket da ponte e controla o PC (mesma cripto do JS)."""
+    import json
+    import aiohttp
+    import aiohttp.web
+    from cripto import Sessao
+    pytest.importorskip("aiohttp")
+
+    class Cap:
+        def __init__(self, *a, **k): pass
+        def quadro(self, *a, **k): return None
+        def fechar(self): pass
+
+    class Inj:
+        def __init__(self): self.textos, self.movs = [], []
+        def texto(self, t): self.textos.append(t)
+        def mover_abs(self, *a, **k): self.movs.append(a)
+        def __getattr__(self, n): return lambda *a, **k: None
+
+    inj = Inj()
+    srv = ServidorRemoto(CHAVE, GRUPO, "bbbbbbbbbbbb", "B", "1.5.0", 0, host="127.0.0.1",
+                         fabrica_captura=Cap, injetor=inj, ponte=ponte)
+    await srv.iniciar()
+    app = aiohttp.web.Application(); app.router.add_get("/ws", ps.atender_ws)
+    run = aiohttp.web.AppRunner(app); await run.setup()
+    site = aiohttp.web.TCPSite(run, "127.0.0.1", 0); await site.start()
+    porta_ws = site._server.sockets[0].getsockname()[1]
+    try:
+        assert await esperar(lambda: (GRUPO, "bbbbbbbbbbbb", "remoto") in ps.ouvintes)
+        async with aiohttp.ClientSession() as s, s.ws_connect(f"http://127.0.0.1:{porta_ws}/ws") as ws:
+            # PC desconhecido → ausente
+            await ws.send_str(json.dumps({"ponte": "discar", "grupo": GRUPO, "para": "cccccccccccc", "canal": "remoto"}))
+            assert json.loads((await ws.receive(timeout=5)).data)["t"] != "ligado"
+        async with aiohttp.ClientSession() as s, s.ws_connect(f"http://127.0.0.1:{porta_ws}/ws") as ws:
+            await ws.send_str(json.dumps({"ponte": "discar", "grupo": GRUPO, "para": "bbbbbbbbbbbb", "canal": "remoto"}))
+            assert json.loads((await ws.receive(timeout=5)).data)["t"] == "ligado"
+            nonce = os.urandom(16)
+            await ws.send_bytes(json.dumps({"t": "oi", "grupo": GRUPO, "nonce": nonce.hex()}).encode())
+            oi = json.loads((await ws.receive(timeout=5)).data)
+            assert oi["t"] == "oi"
+            ses = Sessao(CHAVE, nonce, bytes.fromhex(oi["nonce"]), True)
+            env = lambda m: ws.send_bytes(ses.cifrar(json.dumps(m).encode()))
+            await env({"t": "ola", "id": "dddddddddddd", "nome": "Celular", "versao": "1.5.0", "tela": None, "remoto": True})
+            ola = json.loads(ses.decifrar((await ws.receive(timeout=5)).data))
+            assert ola["t"] == "ola" and ola["versao"] == "1.5.0"
+            await env({"t": "texto", "txt": "olá ção"})
+            await env({"t": "mov_abs", "x": 0.5, "y": 0.5})
+            assert await esperar(lambda: inj.textos == ["olá ção"])
+            await env({"t": "fim"})
+    finally:
+        await run.cleanup()
+        await srv.parar()

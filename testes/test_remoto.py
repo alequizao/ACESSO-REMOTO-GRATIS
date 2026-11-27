@@ -143,6 +143,9 @@ class InjetorFalso:
         self.feito.append(("tecla", vk, scan, baixo))
         return vk
 
+    def texto(self, txt):
+        self.feito.append(("texto", txt))
+
 
 async def esperar(cond, limite=3.0):
     fim = time.monotonic() + limite
@@ -294,3 +297,20 @@ def test_codificador_so_o_que_mudou():
 def test_regiao_protocolo():
     b = p.codificar_regiao(5, 48, 96, 16, 16, b"\xff\xd8j")
     assert p.eh_imagem(b) and b[:13] == b"R" + (5).to_bytes(4, "big") + bytes([0, 48, 0, 96, 0, 16, 0, 16])
+
+
+def test_qualidade_navegador_reduz_escala():
+    """1.5.1: celular pela internet lenta → qualidade cai e depois a imagem diminui."""
+    q = Qualidade(70, q_min=40, q_max=85, lento_ms=350.0, rapido_ms=150.0, calmo=6, escalas=(1.0, 0.75, 0.5))
+    for _ in range(10):
+        q.medir(3000)
+    assert q.escala < 1.0
+    assert Qualidade().escala == 1.0  # entre PCs continua resolução cheia
+
+
+def test_codificador_escala_reduzida():
+    from captura import Codificador
+    c = Codificador()
+    w, h = 64, 32
+    r = c.proximo(w, h, w * 4, b"\x10\x20\x30\xff" * (w * h), 70, True, 0.5, 2)
+    assert r[0] == "Q" and (r[3], r[4]) == (32, 16)

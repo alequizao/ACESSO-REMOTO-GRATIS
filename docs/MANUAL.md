@@ -27,7 +27,8 @@ Versão online deste manual: https://alequizao.com/remoto/manual/
 10. [Ícone na bandeja e emergência](#10-ícone-na-bandeja-e-emergência)
 11. [Segurança e privacidade](#11-segurança-e-privacidade)
 12. [Problemas comuns](#12-problemas-comuns)
-13. [Suporte pelo WhatsApp](#13-suporte-pelo-whatsapp)
+13. [Acesso pelo celular ou navegador](#13-acesso-pelo-celular-ou-navegador)
+14. [Suporte pelo WhatsApp](#14-suporte-pelo-whatsapp)
 
 ---
 
@@ -188,7 +189,38 @@ Clique com o botão direito no ícone perto do relógio:
 | Apaguei sem querer | Abra a **Lixeira** do outro PC e restaure. |
 | Aviso de rede *Pública* | Funciona do mesmo jeito: só PCs com o mesmo código conseguem se ligar. |
 
-## 13. Suporte pelo WhatsApp
+## 13. Acesso pelo celular ou navegador
+
+Dá para ver e controlar os seus PCs pelo celular (Android ou iPhone) ou pelo navegador de qualquer computador, sem instalar nada.
+
+1. Abra **[alequizao.com/remoto/web](https://alequizao.com/remoto/web/)** no Chrome, Safari ou Edge.
+2. Digite o **mesmo código** do grupo e toque em **Entrar**. Marque *Lembrar neste aparelho* só no seu celular.
+3. Aparece a lista dos PCs do grupo que estão **online**. Toque no PC desejado.
+4. A tela do PC abre ao vivo. Funciona de qualquer lugar, no 4G ou no Wi-Fi.
+
+Comandos pelo toque:
+
+| Gesto | O que faz no PC |
+|---|---|
+| Tocar | Clique |
+| Tocar e segurar | Botão direito |
+| Tocar e arrastar | Arrastar (selecionar, mover janelas) |
+| Dois dedos para cima/baixo | Rolar a página |
+| Pinça com dois dedos | Zoom na imagem (para ler letras pequenas); com zoom, dois dedos movem a imagem |
+| ⌨ | Abre o teclado do celular (acentos e símbolos vão certinho) |
+| 1:1 | Liga/desliga o zoom |
+| ⛶ | Tela cheia (no celular, gire para deitado) |
+
+A barra de baixo tem **Ctrl, Alt, Shift, Win** (toque para prender e use na próxima tecla ou clique, ex.: Ctrl e depois C), **Esc, Tab, Enter, setas, Home/End, PgUp/PgDn** e **Botão direito**. Num computador, o mouse e o teclado físico funcionam direto.
+
+Bom saber:
+
+- O código vira a chave de criptografia **dentro do navegador** e nunca é enviado. A imagem e os toques passam cifrados pela ponte do alequizao.com, que não consegue ver nada.
+- Os PCs precisam estar ligados, com o Alequizão Remoto aberto e com internet. Digitar acentos pelo celular exige o PC na versão 1.5.0 ou mais nova (atualiza sozinho).
+- Nesta versão o celular só vê e controla: copiar e colar e a pasta de arquivos continuam só entre PCs.
+- Para sair do grupo no aparelho, toque em **Sair** na lista de PCs.
+
+## 14. Suporte pelo WhatsApp
 
 Dúvida, problema ou sugestão? Fale direto com o desenvolvedor no WhatsApp **[(82) 98871-7072](https://wa.me/5582988717072)**.
 

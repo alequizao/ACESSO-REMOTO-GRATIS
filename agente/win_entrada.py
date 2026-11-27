@@ -355,6 +355,30 @@ def injetar_tecla(vk, scan, ext, baixo):
     return _enviar(i)
 
 
+KEYEVENTF_UNICODE = 0x0004
+
+
+def injetar_texto(txt):
+    """Digita texto pronto (teclado do celular, 1.5.0): KEYEVENTF_UNICODE, independe do layout."""
+    _exigir()
+    entradas = []
+    for ch in str(txt).replace("\r\n", "\n"):
+        if ch == "\n":
+            for baixo in (True, False):
+                i = INPUT(type=INPUT_KEYBOARD)
+                i.ki = KEYBDINPUT(0x0D, 0x1C, 0 if baixo else KEYEVENTF_KEYUP, 0, 0)
+                entradas.append(i)
+            continue
+        b = ch.encode("utf-16-le")
+        for k in range(0, len(b), 2):  # fora do BMP (emoji) vão os dois substitutos
+            u = int.from_bytes(b[k:k + 2], "little")
+            for baixo in (True, False):
+                i = INPUT(type=INPUT_KEYBOARD)
+                i.ki = KEYBDINPUT(0, u, KEYEVENTF_UNICODE | (0 if baixo else KEYEVENTF_KEYUP), 0, 0)
+                entradas.append(i)
+    return _enviar(*entradas) if entradas else 0
+
+
 # ---------------------------------------------------------------- ganchos
 def _chamar(f, *a):
     if f is None:

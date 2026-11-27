@@ -12,6 +12,7 @@ Mensagens (cifradas, dentro da Sessao):
   quem controla → controlado:  {"t":"mov_abs","x","y"} (0..1)  {"t":"bot","b","baixo"}
                                {"t":"roda","d","h"}  {"t":"tecla","vk","scan","ext","baixo","lay"?}
                                {"t":"ok","seq"} (quadro desenhado)  {"t":"pede"} (quadro inteiro)
+                               {"t":"texto","txt"} (1.5.0, teclado do celular)
                                {"t":"bate"}  {"t":"fim"}
 """
 import asyncio
@@ -29,6 +30,7 @@ from rede import ERROS_APERTO, apertar
 log = logging.getLogger("mouse.remoto")
 PORTA_REMOTO = 47933
 EM_VOO = 2            # quadros enviados e ainda não desenhados do outro lado
+EM_VOO_NAVEGADOR = 4  # pela internet a ida e volta é longa: mais quadros no caminho (1.5.1)
 REFRESCO = 1.0        # tela parada: renova a imagem inteira a cada 1 s
 PAUSA_FISICO = 1.0    # s sem injetar depois de entrada física no PC controlado
 SILENCIO = 15.0       # s sem nada do outro lado = conexão morta
@@ -87,6 +89,9 @@ class InjetorWin:
         self.we.injetar_tecla(vk, scan, ext, baixo)
         return vk
 
+    def texto(self, txt):
+        self.we.injetar_texto(txt)
+
 
 def _captura_padrao():
     from captura import nova_captura
@@ -102,7 +107,14 @@ class _Sessao:
         self.cond = threading.Condition()
         self.enviados = {}        # seq → monotonic do envio
         self.pede = True          # o primeiro quadro vai inteiro
-        self.qualidade = Qualidade()
+        # navegador/celular pela internet (1.5.1): rede pior → pode reduzir a imagem, 4:2:0 e mais quadros no caminho
+        self.navegador = bool(ola.get("navegador"))
+        if self.navegador:
+            self.qualidade = Qualidade(70, q_min=40, q_max=85, lento_ms=350.0, rapido_ms=150.0, calmo=6,
+                                       escalas=(1.0, 0.75, 0.5))
+        else:
+            self.qualidade = Qualidade()
+        self.em_voo = EM_VOO_NAVEGADOR if self.navegador else EM_VOO
         self.descidos = {}        # ('b', b) / ('t', vk) → (scan, ext) do que injetei e está descido
         self.ultimo_aviso = 0.0
         self.fps_medido = 0.0
@@ -326,6 +338,10 @@ class ServidorRemoto:
             elif chave in s.descidos:  # solta sempre o que eu desci (nunca deixa tecla presa)
                 real = s.descidos.pop(chave)
                 inj.tecla(real, scan, ext, False)
+        elif t == "texto":  # teclado do celular (1.5.0): texto pronto, até 200 caracteres
+            txt = msg.get("txt")
+            if isinstance(txt, str) and txt and not pausado and hasattr(inj, "texto"):
+                inj.texto(txt[:200])
 
     def _soltar(self, s):
         """Fim da sessão: solta botões e teclas que ficaram descidos por injeção."""
@@ -360,7 +376,8 @@ class ServidorRemoto:
                         agora = time.monotonic()
                         for k in [k for k, t0 in s.enviados.items() if agora - t0 > 3]:
                             del s.enviados[k]  # confirmação perdida: não trava para sempre
-                        if len(s.enviados) < EM_VOO:
+                            s.qualidade.medir(3000)  # e conta como rede lenta (antes a média ficava parada)
+                        if len(s.enviados) < s.em_voo:
                             break
                         s.cond.wait(0.25)
                 if s.parar.is_set():
@@ -398,7 +415,8 @@ class ServidorRemoto:
                     q, cheio = cap.ultimo(), True
                 s.pede = False
                 largura, altura, passo, dados = q
-                r = cod.proximo(largura, altura, passo, dados, s.qualidade.q, cheio)
+                r = cod.proximo(largura, altura, passo, dados, s.qualidade.q, cheio,
+                                s.qualidade.escala, 2 if s.navegador else 0)
                 if r is None:
                     continue
                 tipo, x, y, w, h, jpeg = r

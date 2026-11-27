@@ -3,7 +3,8 @@
 > Programa gratuito para Windows 10 e 11: um só mouse e teclado para vários PCs (o mouse atravessa a borda da tela), controle remoto da tela de outro PC, copiar e colar entre PCs e pasta compartilhada por PC (Downloads\Alequizão Remoto) para enviar arquivos de qualquer tipo. Funciona na mesma rede e pela internet (ponte em alequizao.com), tudo criptografado com o código do grupo. Atualiza sozinho.
 
 - [Página e download](https://alequizao.com/remoto/)
-- [Manual de uso](https://alequizao.com/remoto/manual/): instalar, código do grupo, mouse entre PCs, controlar outro PC, copiar/colar, pasta de arquivos, internet, segurança e problemas comuns
+- [Acesso pelo celular ou navegador](https://alequizao.com/remoto/web/): digite o código do grupo e controle os PCs pelo toque, sem instalar nada; criptografia de ponta a ponta no navegador
+- [Manual de uso](https://alequizao.com/remoto/manual/): instalar, código do grupo, mouse entre PCs, controlar outro PC, acesso pelo celular, copiar/colar, pasta de arquivos, internet, segurança e problemas comuns
 - [Código aberto no GitHub](https://github.com/alequizao/ACESSO-REMOTO-GRATIS)
 - [Instalador Windows](https://alequizao.com/remoto/Alequizao-Mouse-Instalador.exe)
 

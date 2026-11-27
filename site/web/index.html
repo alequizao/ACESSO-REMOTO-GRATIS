@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Alequizão Remoto · acesso pelo navegador (celular ou qualquer PC) — desenvolvido por Alequizão (instagram.com/alequizao) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Acessar meus PCs pelo celular · Alequizão Remoto</title>
+<meta name="description" content="Acesse e controle seus PCs Windows pelo celular ou por qualquer navegador: digite o código do grupo do Alequizão Remoto e veja a tela ao vivo, com toque e teclado. Grátis e criptografado.">
+<link rel="canonical" href="https://alequizao.com/remoto/web/">
+<link rel="alternate" hreflang="pt-BR" href="https://alequizao.com/remoto/web/"><link rel="alternate" hreflang="x-default" href="https://alequizao.com/remoto/web/">
+<link rel="icon" href="/remoto/icone-192.png?v=1"><link rel="apple-touch-icon" href="/remoto/icone-192.png?v=1">
+<link rel="manifest" href="manifest.json?v=1.5.0">
+<meta name="theme-color" content="#2563EB">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Acessar meus PCs pelo celular · Alequizão Remoto">
+<meta property="og:description" content="Digite o código do grupo e controle a tela dos seus PCs pelo celular, de qualquer lugar. Grátis e criptografado.">
+<meta property="og:url" content="https://alequizao.com/remoto/web/"><meta property="og:image" content="https://alequizao.com/remoto/manual/img/tela-completa.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Alequizão Remoto pelo navegador","url":"https://alequizao.com/remoto/web/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, iOS, Windows, qualquer navegador","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"isPartOf":{"@type":"SoftwareApplication","name":"Alequizão Remoto","url":"https://alequizao.com/remoto/"},"author":{"@type":"Person","@id":"https://alequizao.com/#alequizao","name":"Alequizão","url":"https://alequizao.com/","sameAs":["https://instagram.com/alequizao","https://github.com/alequizao"]}}</script>
+<link rel="stylesheet" href="web.css?v=1.5.1">
+</head>
+<body>
+
+<!-- 1. código -->
+<section id="t-codigo" class="tela">
+  <div class="caixa">
+    <header class="marca"><img src="/remoto/icone-192.png?v=1" alt="Ícone do Alequizão Remoto"><div><h1>Alequizão Remoto</h1><p>Acesse seus PCs pelo celular</p></div></header>
+    <form id="f-codigo" autocomplete="off">
+      <label for="codigo">Código do grupo</label>
+      <div class="campo"><input id="codigo" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="o mesmo código dos PCs" required minlength="1"><button type="button" id="ver-codigo" class="olho" aria-label="Mostrar código">👁</button></div>
+      <label class="marcar"><input type="checkbox" id="lembrar"> Lembrar neste aparelho</label>
+      <button id="entrar" class="btn" type="submit">Entrar</button>
+      <p id="msg-codigo" class="msg" role="status"></p>
+    </form>
+    <p class="nota">O código vira a chave de criptografia aqui mesmo, no seu navegador, e nunca é enviado. Os PCs precisam estar ligados, com o Alequizão Remoto aberto e com internet.</p>
+    <p class="links"><a href="/remoto/">Baixar o programa para Windows</a> <a href="/remoto/manual/#13-acesso-pelo-celular-ou-navegador">Como funciona</a></p>
+    <p class="cred"><a href="https://instagram.com/alequizao" target="_blank" rel="noopener">Desenvolvido por Alequizão</a></p>
+  </div>
+</section>
+
+<!-- 2. lista de PCs -->
+<section id="t-pcs" class="tela" hidden>
+  <div class="caixa">
+    <header class="topo"><h2>Seus PCs</h2><button id="sair" class="btn-sec">Sair</button></header>
+    <ul id="lista" class="lista"></ul>
+    <p id="msg-pcs" class="msg" role="status">Procurando PCs…</p>
+    <p class="nota">Toque em um PC para ver a tela e controlar. A lista se atualiza sozinha.</p>
+    <p class="cred"><a href="https://instagram.com/alequizao" target="_blank" rel="noopener">Desenvolvido por Alequizão</a></p>
+  </div>
+</section>
+
+<!-- 3. tela remota -->
+<section id="t-remoto" class="tela escura" hidden>
+  <div class="barra">
+    <button id="voltar" aria-label="Voltar para a lista de PCs">←</button>
+    <div class="nome"><b id="r-nome">PC</b><span id="r-sit">conectando…</span></div>
+    <button id="b-teclado" aria-label="Abrir teclado">⌨</button>
+    <button id="b-zoom" aria-label="Tamanho original">1:1</button>
+    <button id="b-cheia" aria-label="Tela cheia">⛶</button>
+  </div>
+  <div id="palco"><canvas id="cv" width="16" height="9"></canvas><div id="aviso-r" hidden></div></div>
+  <div class="teclas" id="teclas">
+    <button data-mod="ControlLeft">Ctrl</button><button data-mod="AltLeft">Alt</button><button data-mod="ShiftLeft">Shift</button><button data-mod="MetaLeft">Win</button>
+    <button data-k="Escape">Esc</button><button data-k="Tab">Tab</button><button data-k="Enter">Enter</button><button data-k="Backspace">⌫</button><button data-k="Delete">Del</button>
+    <button data-k="ArrowLeft">←</button><button data-k="ArrowUp">↑</button><button data-k="ArrowDown">↓</button><button data-k="ArrowRight">→</button>
+    <button data-k="Home">Home</button><button data-k="End">End</button><button data-k="PageUp">PgUp</button><button data-k="PageDown">PgDn</button>
+    <button data-clique="d">Botão direito</button>
+  </div>
+  <textarea id="entrada" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Teclado do celular"></textarea>
+</section>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="scrypt.js?v=3.0.1"></script>
+<script src="teclas.js?v=1.5.1"></script>
+<script src="web.js?v=1.5.1"></script>
+</body>
+</html>

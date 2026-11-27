@@ -44,7 +44,7 @@ from ponte import PONTE  # noqa: E402
 import area as area_mod  # noqa: E402
 from compartilha import NOME_BASE, Compartilha, pasta_downloads, versao_ok  # noqa: E402
 
-VERSAO = '1.4.1'
+VERSAO = '1.5.1'
 FUNDO = '--fundo' in sys.argv
 SITE = 'https://alequizao.com/remoto'
 URL_ENCONTRO = SITE + '/api/encontro.php'
