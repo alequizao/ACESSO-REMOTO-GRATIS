@@ -44,7 +44,7 @@ from ponte import PONTE  # noqa: E402
 import area as area_mod  # noqa: E402
 from compartilha import NOME_BASE, Compartilha, pasta_downloads, versao_ok  # noqa: E402
 
-VERSAO = '1.5.1'
+VERSAO = '1.5.2'
 FUNDO = '--fundo' in sys.argv
 SITE = 'https://alequizao.com/remoto'
 URL_ENCONTRO = SITE + '/api/encontro.php'
@@ -120,6 +120,8 @@ class Agente:
         if not re.fullmatch(r'[0-9a-f]{12}', str(self.cfg.get('meu_id', ''))):
             self.cfg['meu_id'] = secrets.token_hex(6)
         self.cfg['ligado'] = True  # 1.4.1: botão "Compartilhar mouse" oculto; sempre volta ligado
+        # 1.5.2: "mouse entre máquinas" começa SEMPRE desativado; o mouse fica só neste PC até ativar
+        self.cfg['mouse_entre'] = False
         self.cfg.setdefault('nomes', {})
         self._trava_sinc = threading.Lock()
         # 1ª sincronia: nomes trocados na 1.1.8 (só locais) sobem para o grupo
@@ -613,6 +615,8 @@ class Agente:
     # ---------------------------------------------------------------- entrada física (thread do gancho → loop)
     def _ev_mov(self, pos, delta):
         if self.controle.alvo is None:
+            if not self.cfg.get('mouse_entre'):
+                return  # mouse entre máquinas desativado: a borda não leva o mouse a outro PC
             if self.vendo:
                 return  # janela de controle remoto aberta: a borda não leva o mouse a outro PC
             self.tela = self._tela()
@@ -632,6 +636,14 @@ class Agente:
         self._executar(self.controle.emergencia())
         self._local({'mostrar': True})
         self._ev_fisico()
+
+    def definir_mouse_entre(self, ativo):
+        """Liga/desliga a passagem do mouse pela borda. Desligar devolve o ponteiro para este PC na hora."""
+        self.cfg['mouse_entre'] = bool(ativo)
+        if not ativo and self.controle.alvo is not None:
+            self._executar(self.controle.emergencia())
+        log.info('mouse entre máquinas: %s', 'ativado' if ativo else 'desativado')
+        self._atualizar_ativo()
 
     def _ev_fisico(self):
         if self.remoto:
@@ -703,6 +715,7 @@ class Agente:
         return {
             'versao': VERSAO,
             'ligado': bool(self.cfg['ligado']),
+            'mouse_entre': bool(self.cfg.get('mouse_entre')),
             'tem_codigo': self.tem_codigo,
             'aviso_curto': bool(self.tem_codigo and self.cfg.get('curto')),
             'meu': {'id': self.meu_id, 'nome': self.nome, 'tela': self.tela, 'ip': _ip_rede(_ips_seguro())},
@@ -955,6 +968,11 @@ def criar_app(agente):
             return web.json_response({'erro': str(e)}, status=400)
         return web.json_response({'ok': True, **agente.estado()})
 
+    async def r_mouse_entre(req):
+        d = await corpo(req)
+        agente.definir_mouse_entre(bool(d.get('ativo')))
+        return web.json_response({'ok': True, **agente.estado()})
+
     async def r_ligar(req):
         d = await corpo(req)
         await agente.ligar(bool(d.get('ligado')))
@@ -1062,6 +1080,7 @@ def criar_app(agente):
     app.router.add_get('/api/estado', r_estado)
     app.router.add_post('/api/codigo', r_codigo)
     app.router.add_post('/api/ligar', r_ligar)
+    app.router.add_post('/api/mouse_entre', r_mouse_entre)
     app.router.add_post('/api/arranjo', r_arranjo)
     app.router.add_post('/api/nome', r_nome)
     app.router.add_post('/api/atualizar', r_atualizar)
@@ -1331,6 +1350,10 @@ def bandeja(agente, pasta, sair):
 
     menu = pystray.Menu(
         pystray.MenuItem('Abrir', lambda i, it: abrir_janela(pasta), default=True),
+        pystray.MenuItem(lambda it: 'Desativar mouse entre máquinas' if agente.cfg.get('mouse_entre')
+                         else 'Ativar mouse entre máquinas',
+                         lambda i, it: agente.loop.call_soon_threadsafe(
+                             agente.definir_mouse_entre, not agente.cfg.get('mouse_entre'))),
         pystray.MenuItem(lambda it: 'Desligar' if agente.cfg['ligado'] else 'Ligar', alternar),
         pystray.MenuItem('Sair', lambda i, it: sair()))
     try:

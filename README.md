@@ -56,7 +56,7 @@ Toque = clique · segurar = botão direito · arrastar = arrastar · dois dedos 
 
 ## ✨ O que ele faz
 
-- **Um mouse para vários PCs** — leve o ponteiro até a borda da tela e ele passa para o PC do lado; o teclado vai junto (estilo Mouse Without Borders / Synergy).
+- **Um mouse para vários PCs** — leve o ponteiro até a borda da tela e ele passa para o PC do lado; o teclado vai junto (estilo Mouse Without Borders / Synergy). Vem **desativado por padrão**: o botão **Ativar/Desativar mouse entre máquinas** decide se o mouse sai ou fica só no PC.
 - **Acesso remoto** — veja e controle a tela de outro PC do grupo, com qualidade que se ajusta à conexão. Quem está no PC controlado retoma a vez na hora. Também **pelo celular ou navegador**, em [alequizao.com/remoto/web](https://alequizao.com/remoto/web/).
 - **Copiar e colar entre PCs** — textos e imagens: Ctrl+C num PC, Ctrl+V em outro.
 - **Envio de arquivos** — a pasta `Downloads\Alequizão Remoto` tem uma pasta para cada PC e fica espelhada nos dois lados: criar, alterar, renomear, mover e apagar (vai para a Lixeira do outro PC). Também dá para arrastar arquivos para cima do PC na tela.

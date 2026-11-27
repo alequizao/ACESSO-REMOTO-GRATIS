@@ -117,6 +117,11 @@ async def test_dois_agentes_conectam_e_atravessam(tmp_path):
         # põe A à esquerda de B e leva o mouse de A até a borda direita
         a.definir_arranjo([a.meu_id, b.meu_id])
         tx, ty, w, h = a.tela
+        # 1.5.2: começa desativado → a borda não leva o mouse
+        assert a.estado()['mouse_entre'] is False
+        a._ev_mov((tx + w - 1, ty + h // 2), (5, 0))
+        assert a.controle.alvo is None
+        a.definir_mouse_entre(True)
         a._ev_mov((tx + w - 1, ty + h // 2), (5, 0))
         assert a.controle.alvo == b.meu_id and a.ganchos.capturando
         for _ in range(100):
@@ -124,6 +129,20 @@ async def test_dois_agentes_conectam_e_atravessam(tmp_path):
                 break
             await asyncio.sleep(0.02)
         assert b.alvo.controlador == a.meu_id and b.ganchos.sendo_controlado
+        # desativar no meio do controle devolve o ponteiro para A na hora
+        a.definir_mouse_entre(False)
+        assert a.controle.alvo is None and not a.ganchos.capturando
+        for _ in range(100):
+            if b.alvo.controlador is None:
+                break
+            await asyncio.sleep(0.02)
+        assert b.alvo.controlador is None
+        a.definir_mouse_entre(True)
+        a._ev_mov((tx + w - 1, ty + h // 2), (5, 0))
+        for _ in range(100):
+            if b.alvo.controlador == a.meu_id:
+                break
+            await asyncio.sleep(0.02)
         # mexer no mouse físico de B devolve o controle para A
         b._ev_fisico()
         for _ in range(100):
@@ -183,3 +202,12 @@ async def test_buscar_atualizacao(cli, monkeypatch):
     monkeypatch.setattr(mouse, 'baixar', lambda *a, **k: ('{"versao": "%s"}' % mouse.VERSAO).encode())
     d = await (await cli.post('/api/atualizar', json={})).json()
     assert d['nova'] is None and not mouse.ACORDAR_ATUALIZACAO.is_set()
+
+
+async def test_mouse_entre_maquinas_api_e_padrao_desativado(cli):
+    e = await estado(cli)
+    assert e['mouse_entre'] is False
+    r = await cli.post('/api/mouse_entre', json={'ativo': True})
+    assert r.status == 200 and (await r.json())['mouse_entre'] is True
+    r = await cli.post('/api/mouse_entre', json={'ativo': False})
+    assert (await r.json())['mouse_entre'] is False

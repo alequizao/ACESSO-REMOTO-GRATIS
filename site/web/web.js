@@ -3,7 +3,7 @@
  * O navegador fala com a ponte do alequizao.com por WebSocket; a ponte só repassa bytes cifrados. */
 (function () {
   'use strict';
-  var VERSAO = '1.5.1';
+  var VERSAO = '1.5.2';
   var SAL = new TextEncoder().encode('alequizao-mouse');
   var WS_URL = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/remoto/ws';
   var API = '/remoto/api/encontro.php';

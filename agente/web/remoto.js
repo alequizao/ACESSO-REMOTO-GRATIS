@@ -1,6 +1,6 @@
 // Alequizão Remoto — janela de controle remoto. Desenvolvido por Alequizão (instagram.com/alequizao)
 'use strict';
-var VERSAO = '1.5.1';
+var VERSAO = '1.5.2';
 var $ = function (id) { return document.getElementById(id); };
 var id = location.pathname.split('/').pop();
 var cv = $('tela'), cx = cv.getContext('2d');
@@ -175,7 +175,7 @@ try { new ResizeObserver(ajustar).observe($('palco')); } catch (e) {}
 setInterval(ajustar, 1000);
 
 // atualização forçada: se o programa deste PC foi atualizado, a janela do Controlar recarrega sozinha
-var VERSAO = '1.5.1';
+var VERSAO = '1.5.2';
 setInterval(function () {
   fetch('/api/estado', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (e) {
     if (e && e.versao && e.versao !== VERSAO) { toast('Atualizado para a versão ' + e.versao + ' ✓ Recarregando…', 'ok'); setTimeout(function () { location.reload(); }, 1200); }

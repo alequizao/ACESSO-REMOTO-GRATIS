@@ -1,6 +1,6 @@
 // Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao)
 'use strict';
-var VERSAO = '1.5.1';
+var VERSAO = '1.5.2';
 var $ = function (id) { return document.getElementById(id); };
 var estado = null, arrastando = null, arrastandoArq = 0, enviandoArq = {}, falhas = 0, codigoEditado = false, recarregando = false, avisouAtualizando = '';
 
@@ -78,6 +78,12 @@ function desenhar(e) {
   lig.textContent = e.ligado ? 'Ligado' : 'Desligado';
   lig.className = 'btn' + (e.ligado ? ' ligado' : '');
   lig.setAttribute('aria-pressed', e.ligado ? 'true' : 'false');
+  var tm = $('tg-mouse'), me = !!e.mouse_entre;
+  tm.textContent = me ? 'Desativar mouse entre máquinas' : 'Ativar mouse entre máquinas';
+  tm.className = 'btn mini' + (me ? ' ligado' : '');
+  tm.setAttribute('aria-pressed', me ? 'true' : 'false');
+  $('sit-mouse').textContent = me ? 'Mouse entre máquinas ativado: leve o ponteiro até a borda da tela para passar ao PC do lado.'
+    : 'Mouse entre máquinas desativado: o mouse e o teclado ficam só neste PC.';
   var on = e.pcs.filter(function (p) { return p.online; }).length;
   var sit;
   if (!e.tem_codigo) sit = 'Salve um código para começar.';
@@ -337,6 +343,10 @@ $('tg-pastas').onclick = function () {
   acao(this, 'compartilhar', { pastas: novo }, novo ? 'Pastas compartilhadas ligadas ✓' : 'Pastas compartilhadas desligadas ✓');
 };
 $('abrir-base').onclick = function () { acao(this, 'abrir_pasta', {}, 'Abrindo a pasta Alequizão Remoto…'); };
+$('tg-mouse').onclick = function () {
+  if (!estado) return; var novo = !estado.mouse_entre;
+  acao(this, 'mouse_entre', { ativo: novo }, novo ? 'Mouse entre máquinas ativado ✓' : 'Mouse entre máquinas desativado ✓ — o mouse fica só neste PC');
+};
 $('ligar').onclick = function () {
   if (!estado) return;
   if (!estado.tem_codigo) { toast('Salve um código primeiro.', 'erro'); $('codigo').focus(); return; }

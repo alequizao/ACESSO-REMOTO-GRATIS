@@ -67,7 +67,9 @@ No cartão **Posição dos PCs**, deixe os quadrinhos na mesma ordem em que as t
 - o PC em que você está aparece destacado em azul (*este PC*);
 - o **×** num PC offline tira ele da fileira.
 
-Depois é só levar o mouse até a borda da tela: ele **passa para o PC do lado**, e o **teclado vai junto**. Para voltar, leve o mouse para a borda oposta.
+Para o mouse passar de um PC para outro, clique em **Ativar mouse entre máquinas** (no card **Posição dos PCs**, ou no ícone da bandeja). Ele **começa sempre desativado**: toda vez que o programa abre, o mouse e o teclado ficam só no próprio PC até você ativar.
+
+Com ele ativado, é só levar o mouse até a borda da tela: ele **passa para o PC do lado**, e o **teclado vai junto**. Para voltar, leve o mouse para a borda oposta. Clicando em **Desativar mouse entre máquinas**, o ponteiro volta na hora para o seu PC e não sai mais dele. O acesso remoto, o copiar/colar e as pastas continuam funcionando normalmente.
 
 A ordem vale para todos os PCs do grupo (mudou em um, muda em todos).
 
@@ -183,7 +185,7 @@ Clique com o botão direito no ícone perto do relógio:
 |---|---|
 | O outro PC não aparece | Confira se o código é **exatamente** o mesmo nos dois. Veja se o programa está aberto (ícone na bandeja). Se usa outro antivírus/firewall, libere as portas 47930 (UDP), 47931 e 47933 (TCP). |
 | Aparece *pela internet* com os PCs na mesma rede | Funciona assim também. Para ligação direta, confira se outro firewall/antivírus não bloqueia as portas 47931 e 47933. |
-| O mouse não passa para o outro PC | Confira a ordem em **Posição dos PCs** e leve o mouse até a borda certa. |
+| O mouse não passa para o outro PC | Clique em **Ativar mouse entre máquinas** (vem desativado sempre que o programa abre). Depois confira a ordem em **Posição dos PCs** e leve o mouse até a borda certa. |
 | O mouse ficou preso no outro PC | **Ctrl + Alt + Home**. |
 | Arquivo não chegou | Veja se os dois PCs estão online e com **Pastas: Ligado**. Arquivos abertos em outro programa vão assim que forem fechados. |
 | Apaguei sem querer | Abra a **Lixeira** do outro PC e restaure. |
