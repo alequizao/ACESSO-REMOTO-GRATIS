@@ -123,7 +123,7 @@ def main():
          "publisher": {"@id": "https://alequizao.com/#alequizao"}},
         {"@context": "https://schema.org", "@type": "Person", "@id": "https://alequizao.com/#alequizao",
          "name": "Alequizão", "alternateName": "Alex Lima", "url": "https://alequizao.com/",
-         "sameAs": ["https://instagram.com/alequizao", "https://github.com/alequizao"],
+         "sameAs": ["https://instagram.com/alequizao", "https://github.com/alequizao"], "telephone": "+55-82-98871-7072",
          "address": {"@type": "PostalAddress", "addressLocality": "Maceió", "addressRegion": "AL", "addressCountry": "BR"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Alequizão", "item": "https://alequizao.com/"},
@@ -172,7 +172,7 @@ footer{{text-align:center;color:var(--sub);margin-top:24px;font-size:14px}}foote
 {corpo}
 <p><a class="baixar" href="/remoto/Alequizao-Mouse-Instalador.exe?v={versao}" download>Baixar para Windows (grátis)</a></p>
 </main>
-<footer><a href="https://instagram.com/alequizao" target="_blank" rel="noopener">Desenvolvido por Alequizão</a> · <a href="https://github.com/alequizao/ACESSO-REMOTO-GRATIS" target="_blank" rel="noopener">Código no GitHub</a></footer>
+<footer><a href="https://instagram.com/alequizao" target="_blank" rel="noopener">Desenvolvido por Alequizão</a> · <a href="https://wa.me/5582988717072" target="_blank" rel="noopener">WhatsApp (82) 98871-7072</a> · <a href="https://github.com/alequizao/ACESSO-REMOTO-GRATIS" target="_blank" rel="noopener">Código no GitHub</a></footer>
 <script>
 /* Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao) */
 var VERSAO='{versao}';

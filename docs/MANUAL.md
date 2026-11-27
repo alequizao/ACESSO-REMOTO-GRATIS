@@ -27,6 +27,7 @@ Versão online deste manual: https://alequizao.com/remoto/manual/
 10. [Ícone na bandeja e emergência](#10-ícone-na-bandeja-e-emergência)
 11. [Segurança e privacidade](#11-segurança-e-privacidade)
 12. [Problemas comuns](#12-problemas-comuns)
+13. [Suporte pelo WhatsApp](#13-suporte-pelo-whatsapp)
 
 ---
 
@@ -187,6 +188,10 @@ Clique com o botão direito no ícone perto do relógio:
 | Apaguei sem querer | Abra a **Lixeira** do outro PC e restaure. |
 | Aviso de rede *Pública* | Funciona do mesmo jeito: só PCs com o mesmo código conseguem se ligar. |
 
+## 13. Suporte pelo WhatsApp
+
+Dúvida, problema ou sugestão? Fale direto com o desenvolvedor no WhatsApp **[(82) 98871-7072](https://wa.me/5582988717072)**.
+
 ---
 
-Desenvolvido por **Alequizão** — [instagram.com/alequizao](https://instagram.com/alequizao) · alequizao.dev@gmail.com
+Desenvolvido por **Alequizão** — [instagram.com/alequizao](https://instagram.com/alequizao) · WhatsApp [(82) 98871-7072](https://wa.me/5582988717072) · alequizao.dev@gmail.com

@@ -8,7 +8,8 @@ criptografado de ponta a ponta com o código do seu grupo.
 <p>
 <a href="https://alequizao.com/remoto/"><b>⬇ Baixar para Windows</b></a> ·
 <a href="docs/MANUAL.md"><b>📖 Manual de uso</b></a> ·
-<a href="https://alequizao.com/remoto/manual/">Manual online</a>
+<a href="https://alequizao.com/remoto/manual/">Manual online</a> ·
+<a href="https://wa.me/5582988717072"><b>💬 WhatsApp</b></a>
 </p>
 
 ![Licença MIT](https://img.shields.io/badge/licença-MIT-2563EB) ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-2563EB) ![Python 3](https://img.shields.io/badge/Python-3-2563EB) ![Grátis](https://img.shields.io/badge/preço-grátis-16A34A)
@@ -100,6 +101,7 @@ Projeto e plano originais: `docs/2026-11-26-mouse-design.md`, `docs/2026-11-26-c
 
 Sistema desenvolvido por **Alequizao**.
 
+- **WhatsApp:** [(82) 98871-7072](https://wa.me/5582988717072)
 - **E-mail:** alequizao.dev@gmail.com
 - **GitHub:** [@alequizao](https://github.com/alequizao)
 - **Instagram:** [@alequizao](https://instagram.com/alequizao)
