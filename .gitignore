@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+pacote/cache/
+pacote/stage/
+pacote/dist/
+pacote/build/
+site/_dados/
+*.bak*
+*.log

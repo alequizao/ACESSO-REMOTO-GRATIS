@@ -1,0 +1,7 @@
+# Endereço antigo do Alequizão Remoto: agora tudo fica em /remoto/.
+# PCs com versões antigas ainda leem /mouse/manifesto.json, /mouse/agente/… e postam em /mouse/api/…:
+# repasse interno (sem redirecionar, POST continua funcionando). A página e o resto: 301 para /remoto/.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(agente/.*|manifesto\.json|versao\.json|api/.*|Alequizao-Mouse-Instalador\.exe|icone-(192|512)\.png)$ /remoto/$1 [L]
+RewriteRule ^(.*)$ https://alequizao.com/remoto/$1 [R=301,L]

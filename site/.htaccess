@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.html
+<FilesMatch "^(index\.html|versao\.json|manifesto\.json)$">
+ Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+# Arquivos da atualização automática são conferidos por sha256: o Cloudflare não pode mexer neles
+# (ele injetava o beacon do Web Analytics no web/index.html e a atualização nunca fechava).
+<If "%{REQUEST_URI} =~ m#^/(mouse|remoto)/(agente/|manifesto\.json|versao\.json)#">
+ Header set Cache-Control "no-cache, no-transform, must-revalidate"
+</If>

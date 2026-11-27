@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Alequizão Remoto · manual gerado por docs/gerar_manual.py a partir de docs/MANUAL.md — não editar à mão -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual do Alequizão Remoto: acesso remoto grátis</title>
+<meta name="description" content="Manual de uso do Alequizão Remoto, acesso remoto grátis para Windows: um mouse e teclado para vários PCs, controlar outro PC, copiar e colar e enviar arquivos entre PCs.">
+<link rel="canonical" href="https://alequizao.com/remoto/manual/">
+<link rel="alternate" hreflang="pt-BR" href="https://alequizao.com/remoto/manual/"><link rel="alternate" hreflang="x-default" href="https://alequizao.com/remoto/manual/">
+<link rel="icon" href="/remoto/icone-192.png?v=1">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Manual do Alequizão Remoto"><meta property="og:description" content="Manual de uso do Alequizão Remoto, acesso remoto grátis para Windows: um mouse e teclado para vários PCs, controlar outro PC, copiar e colar e enviar arquivos entre PCs.">
+<meta property="og:url" content="https://alequizao.com/remoto/manual/"><meta property="og:image" content="https://alequizao.com/remoto/manual/img/tela-completa.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "@id": "https://alequizao.com/remoto/manual/#manual", "headline": "Manual de uso do Alequizão Remoto", "description": "Manual de uso do Alequizão Remoto, acesso remoto grátis para Windows: um mouse e teclado para vários PCs, controlar outro PC, copiar e colar e enviar arquivos entre PCs.", "inLanguage": "pt-BR", "url": "https://alequizao.com/remoto/manual/", "image": "https://alequizao.com/remoto/manual/img/tela-completa.png", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "softwareVersion": "1.4.1", "about": {"@type": "SoftwareApplication", "name": "Alequizão Remoto", "url": "https://alequizao.com/remoto/", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}, "author": {"@id": "https://alequizao.com/#alequizao"}, "publisher": {"@id": "https://alequizao.com/#alequizao"}}, {"@context": "https://schema.org", "@type": "Person", "@id": "https://alequizao.com/#alequizao", "name": "Alequizão", "alternateName": "Alex Lima", "url": "https://alequizao.com/", "sameAs": ["https://instagram.com/alequizao", "https://github.com/alequizao"], "address": {"@type": "PostalAddress", "addressLocality": "Maceió", "addressRegion": "AL", "addressCountry": "BR"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Alequizão", "item": "https://alequizao.com/"}, {"@type": "ListItem", "position": 2, "name": "Alequizão Remoto", "item": "https://alequizao.com/remoto/"}, {"@type": "ListItem", "position": 3, "name": "Manual de uso", "item": "https://alequizao.com/remoto/manual/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O outro PC não aparece", "acceptedAnswer": {"@type": "Answer", "text": "Confira se o código é exatamente o mesmo nos dois. Veja se o programa está aberto (ícone na bandeja). Se usa outro antivírus/firewall, libere as portas 47930 (UDP), 47931 e 47933 (TCP)."}}, {"@type": "Question", "name": "Aparece *pela internet* com os PCs na mesma rede", "acceptedAnswer": {"@type": "Answer", "text": "Funciona assim também. Para ligação direta, confira se outro firewall/antivírus não bloqueia as portas 47931 e 47933."}}, {"@type": "Question", "name": "O mouse não passa para o outro PC", "acceptedAnswer": {"@type": "Answer", "text": "Confira a ordem em Posição dos PCs e leve o mouse até a borda certa."}}, {"@type": "Question", "name": "O mouse ficou preso no outro PC", "acceptedAnswer": {"@type": "Answer", "text": "Ctrl + Alt + Home."}}, {"@type": "Question", "name": "Arquivo não chegou", "acceptedAnswer": {"@type": "Answer", "text": "Veja se os dois PCs estão online e com Pastas: Ligado. Arquivos abertos em outro programa vão assim que forem fechados."}}, {"@type": "Question", "name": "Apaguei sem querer", "acceptedAnswer": {"@type": "Answer", "text": "Abra a Lixeira do outro PC e restaure."}}, {"@type": "Question", "name": "Aviso de rede *Pública*", "acceptedAnswer": {"@type": "Answer", "text": "Funciona do mesmo jeito: só PCs com o mesmo código conseguem se ligar."}}]}]</script>
+<style>
+:root{--azul:#2563EB;--fundo:#F3F4F6;--card:#fff;--txt:#111827;--sub:#6B7280;--linha:#E5E7EB}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Poppins,system-ui,sans-serif;background:var(--fundo);color:var(--txt);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+main{max-width:820px;margin:0 auto;background:var(--card);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06);padding:24px clamp(16px,4vw,40px)}
+nav.topo{max-width:820px;margin:0 auto 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav.topo a{color:var(--azul);font-weight:600;text-decoration:none}nav.topo img{width:36px;height:36px;border-radius:9px}
+h1{font-size:clamp(22px,5vw,30px);margin:0 0 12px}h2{font-size:21px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--linha)}
+p,li{line-height:1.6}a{color:var(--azul)}code{background:#EEF2FF;border-radius:6px;padding:1px 6px;font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+figure{margin:16px 0}figure img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--linha);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+blockquote{margin:16px 0;padding:12px 16px;background:#EFF6FF;border-left:4px solid var(--azul);border-radius:8px}
+.tabela{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--linha);vertical-align:top}th{background:#F9FAFB}
+hr{border:0;border-top:1px solid var(--linha);margin:24px 0}hr+h2{border-top:0;margin-top:0}
+.baixar{display:inline-block;background:var(--azul);color:#fff!important;border-radius:12px;padding:12px 18px;font-weight:600;text-decoration:none;margin:4px 0 8px}
+footer{text-align:center;color:var(--sub);margin-top:24px;font-size:14px}footer a{color:var(--azul);font-weight:600}
+</style>
+</head>
+<body>
+<nav class="topo"><img src="/remoto/icone-192.png?v=1" alt="Ícone do Alequizão Remoto"><a href="/remoto/">← Alequizão Remoto</a><span style="color:var(--sub)">· versão 1.4.1</span></nav>
+<main>
+<h1>Manual de uso — Alequizão Remoto (Acesso Remoto Grátis)</h1>
+<p>Programa gratuito para Windows 10 e 11. Com ele você:</p>
+<ul><li>usa <b>um só mouse e teclado em vários PCs</b>: o ponteiro passa pela borda da tela de um PC para o outro;</li><li><b>controla a tela de outro PC</b> à distância, na mesma rede ou pela internet;</li><li><b>copia num PC e cola em outro</b> (textos e imagens);</li><li><b>envia arquivos de qualquer tipo</b> por uma pasta compartilhada que se mantém igual nos dois PCs.</li></ul>
+<p>Tudo é criptografado com o código do seu grupo. O programa se atualiza sozinho.</p>
+<p>Página do programa e download: <a href="https://alequizao.com/remoto/">https://alequizao.com/remoto/</a></p>
+<hr>
+<h2 id="sumário">Sumário</h2>
+<ol><li><a href="#1-instalar">Instalar</a></li><li><a href="#2-criar-o-grupo-código">Criar o grupo (código)</a></li><li><a href="#3-um-mouse-para-vários-pcs">Um mouse para vários PCs</a></li><li><a href="#4-pcs-do-grupo">PCs do grupo</a></li><li><a href="#5-controlar-outro-pc-acesso-remoto">Controlar outro PC (acesso remoto)</a></li><li><a href="#6-copiar-e-colar-entre-pcs">Copiar e colar entre PCs</a></li><li><a href="#7-enviar-arquivos-a-pasta-alequizão-remoto">Enviar arquivos: a pasta Alequizão Remoto</a></li><li><a href="#8-pela-internet-pcs-em-lugares-diferentes">Pela internet (PCs em lugares diferentes)</a></li><li><a href="#9-atualizações">Atualizações</a></li><li><a href="#10-ícone-na-bandeja-e-emergência">Ícone na bandeja e emergência</a></li><li><a href="#11-segurança-e-privacidade">Segurança e privacidade</a></li><li><a href="#12-problemas-comuns">Problemas comuns</a></li></ol>
+<hr>
+<h2 id="1-instalar">1. Instalar</h2>
+<ol><li>Baixe o instalador em <b>https://alequizao.com/remoto/</b> (botão <i>Baixar para Windows</i>).</li><li>Abra o arquivo <code>Alequizao-Mouse-Instalador.exe</code> e siga os passos. Se o Windows mostrar <i>“O Windows protegeu o computador”</i>, clique em <b>Mais informações → Executar assim mesmo</b>.</li><li>Faça isso <b>em cada PC</b> que vai participar.</li><li>Ao terminar, a tela do programa abre sozinha e um ícone aparece perto do relógio (bandeja). O programa inicia junto com o Windows.</li></ol>
+<p>O instalador já libera no Firewall do Windows só as portas que o programa usa (47930 UDP, 47931 e 47933 TCP), para os PCs da mesma rede se acharem.</p>
+<figure><img src="img/tela-completa.png?v=1" alt="Tela completa do Alequizão Remoto" loading="lazy"></figure>
+<h2 id="2-criar-o-grupo-código">2. Criar o grupo (código)</h2>
+<p>O código é o que une os seus PCs. <b>Todos os PCs do grupo precisam ter o mesmo código.</b></p>
+<ol><li>No cartão <b>Código do grupo</b>, digite um código (ex.: <code>minhaloja2026</code>). Use 8 caracteres ou mais: é ele que protege a conexão.</li><li>Clique em <b>Salvar</b>. Aparece <i>“Código gravado neste PC.”</i></li><li>Repita nos outros PCs com o <b>mesmo</b> código.</li></ol>
+<p>Em poucos segundos os PCs se encontram e aparecem em <b>PCs do grupo</b> como <i>online</i>.</p>
+<ul><li>O código fica salvo só no seu PC e nunca é enviado em texto.</li><li>Para tirar um PC do grupo, troque o código dele.</li><li>O olho 👁 ao lado do campo mostra o que você está digitando.</li></ul>
+<h2 id="3-um-mouse-para-vários-pcs">3. Um mouse para vários PCs</h2>
+<figure><img src="img/posicao-dos-pcs.png?v=1" alt="Posição dos PCs" loading="lazy"></figure>
+<p>No cartão <b>Posição dos PCs</b>, deixe os quadrinhos na mesma ordem em que as telas estão na mesa, da esquerda para a direita:</p>
+<ul><li><b>arraste</b> um quadrinho para outra posição, ou use as setas <b>◀ ▶</b>;</li><li>o PC em que você está aparece destacado em azul (<i>este PC</i>);</li><li>o <b>×</b> num PC offline tira ele da fileira.</li></ul>
+<p>Depois é só levar o mouse até a borda da tela: ele <b>passa para o PC do lado</b>, e o <b>teclado vai junto</b>. Para voltar, leve o mouse para a borda oposta.</p>
+<p>A ordem vale para todos os PCs do grupo (mudou em um, muda em todos).</p>
+<h2 id="4-pcs-do-grupo">4. PCs do grupo</h2>
+<figure><img src="img/pcs-do-grupo.png?v=1" alt="PCs do grupo" loading="lazy"></figure>
+<p>Cada PC do grupo aparece com:</p>
+<div class="tabela"><table><thead><tr><th>Item</th><th>O que é</th></tr></thead><tbody><tr><td>● verde / cinza</td><td>online / offline</td></tr><tr><td>IP ou <i>pela internet</i></td><td>como o PC está ligado: direto na rede ou pela ponte da internet</td></tr><tr><td>✎</td><td>renomeia o PC (todos os PCs passam a ver o nome novo; vazio volta ao nome original)</td></tr><tr><td><code>2,0 ms</code></td><td>tempo de resposta</td></tr><tr><td><b>📁 Pasta</b></td><td>abre a pasta compartilhada com aquele PC (veja o item 7)</td></tr><tr><td><b>Controlar</b></td><td>abre a tela daquele PC para controlar à distância (item 5)</td></tr></tbody></table></div>
+<p>No topo da tela, <b>✎ Renomear</b> troca o nome deste PC. A frase abaixo do título mostra a situação: <i>Pronto</i>, <i>Procurando os outros PCs…</i>, <i>Controlando X</i>, <i>Sendo controlado por X</i>.</p>
+<h2 id="5-controlar-outro-pc-acesso-remoto">5. Controlar outro PC (acesso remoto)</h2>
+<ol><li>Em <b>PCs do grupo</b>, clique em <b>Controlar</b> no PC desejado.</li><li>Abre uma janela com a tela daquele PC ao vivo. O que você faz com o mouse e o teclado dentro dela acontece lá, inclusive a rodinha do mouse e atalhos.</li><li><b>Tela cheia</b> deixa a imagem maior. Para sair, <b>segure Esc</b>.</li><li><b>Encerrar</b> (ou fechar a janela) termina o controle.</li></ol>
+<p>Bom saber:</p>
+<ul><li>Se alguém mexer no mouse ou teclado do PC controlado, essa pessoa ganha a vez na hora.</li><li>Se a conexão cair, a janela mostra <i>“Reconectando…”</i> e volta sozinha.</li><li>A qualidade da imagem se ajusta sozinha à velocidade da conexão.</li><li>Vai só a tela principal, sem som.</li><li>A tela de login do Windows e a de permissão de administrador (UAC) não podem ser controladas.</li></ul>
+<h2 id="6-copiar-e-colar-entre-pcs">6. Copiar e colar entre PCs</h2>
+<p>Dê <b>Ctrl+C</b> num PC e <b>Ctrl+V</b> em qualquer outro do grupo. Funciona com <b>textos</b> e <b>imagens</b> (prints, recortes), na mesma rede ou pela internet.</p>
+<p>Para desligar, use o botão <b>Copiar e colar: Ligado/Desligado</b> no cartão <b>Arquivos e copiar/colar</b>.</p>
+<h2 id="7-enviar-arquivos-a-pasta-alequizão-remoto">7. Enviar arquivos: a pasta Alequizão Remoto</h2>
+<figure><img src="img/arquivos.png?v=1" alt="Arquivos e copiar/colar" loading="lazy"></figure>
+<p>O programa cria a pasta <b><code>Downloads\Alequizão Remoto</code></b> com <b>uma pasta para cada PC do grupo</b>. A pasta funciona como um espelho:</p>
+<blockquote>No PC <b>SALA</b>, você coloca <code>orcamento.pdf</code> em <code>Alequizão Remoto\ESCRITORIO</code>.<br>No PC <b>ESCRITORIO</b>, o arquivo aparece sozinho em <code>Alequizão Remoto\SALA</code>.<br>E vale nos dois sentidos.</blockquote>
+<p>O que acontece na hora, dos dois lados:</p>
+<div class="tabela"><table><thead><tr><th>Você faz</th><th>Acontece no outro PC</th></tr></thead><tbody><tr><td>Cola, salva ou cria um arquivo</td><td>O arquivo chega (qualquer tipo e tamanho)</td></tr><tr><td>Altera um arquivo</td><td>A versão nova é enviada</td></tr><tr><td>Cria uma subpasta</td><td>A subpasta é criada</td></tr><tr><td>Renomeia ou move</td><td>Renomeia/move igual, sem reenviar o arquivo</td></tr><tr><td><b>Apaga</b></td><td>Apaga lá também, mas o arquivo vai para a <b>Lixeira</b> daquele PC (dá para recuperar)</td></tr></tbody></table></div>
+<p>Outras formas de enviar:</p>
+<ul><li><b>Arraste arquivos</b> para cima de um PC na lista <b>PCs do grupo</b>: eles vão para a pasta daquele PC.</li><li><b>📁 Pasta</b> ao lado de cada PC abre a pasta certa no Explorador. <b>📁 Abrir Alequizão Remoto</b> abre a pasta principal.</li></ul>
+<p>Detalhes:</p>
+<ul><li>A barra de progresso mostra o que está indo e vindo. Embaixo ficam os últimos arquivos que chegaram, foram enviados, movidos ou apagados, e um aviso aparece a cada novidade.</li><li>Se o PC do outro lado estiver desligado, ele recebe tudo o que mudou assim que voltar.</li><li>Se os dois mexerem no mesmo arquivo ao mesmo tempo, vale a alteração mais nova; a outra fica guardada como <code>arquivo (conflito).ext</code>.</li><li>Se você apagar de um lado um arquivo que o outro PC alterou enquanto estava desligado, a versão alterada é mantida e volta para você.</li><li>Arquivos temporários do Office (<code>~$…</code>) e do sistema (<code>desktop.ini</code>, <code>thumbs.db</code>) não são enviados.</li><li>O botão <b>Pastas: Ligado/Desligado</b> pausa a pasta compartilhada neste PC.</li><li>Os dois PCs precisam estar na versão <b>1.4.0</b> ou mais nova; apagar e mover pedem <b>1.4.1</b>.</li></ul>
+<h2 id="8-pela-internet-pcs-em-lugares-diferentes">8. Pela internet (PCs em lugares diferentes)</h2>
+<p>Não precisa configurar nada nem abrir portas no roteador. Com o <b>mesmo código</b>, PCs em casas, cidades ou países diferentes se encontram sozinhos:</p>
+<ul><li>primeiro o programa tenta a ligação <b>direta</b> (mesma rede);</li><li>se não der, usa a <b>ponte</b> em alequizao.com. Nesse caso o PC aparece como <i>pela internet</i>.</li></ul>
+<p>A ponte só repassa dados criptografados de PC a PC. Ela não consegue ler nada. Pela internet a velocidade depende da conexão dos dois PCs.</p>
+<h2 id="9-atualizações">9. Atualizações</h2>
+<p>O programa se atualiza sozinho: quando sai versão nova, todos os PCs baixam, conferem e reiniciam o programa em poucos minutos. Se você estiver controlando outro PC, a troca espera você soltar.</p>
+<p>Para não esperar, clique em <b>⟳ Buscar atualização</b> no rodapé. O botão mostra a % do download e da instalação. A versão instalada aparece ao lado.</p>
+<h2 id="10-ícone-na-bandeja-e-emergência">10. Ícone na bandeja e emergência</h2>
+<p>Clique com o botão direito no ícone perto do relógio:</p>
+<ul><li><b>Abrir</b>: abre a tela do programa (também abre com clique duplo);</li><li><b>Desligar / Ligar</b>: pausa a conexão com os outros PCs até você ligar de novo ou reiniciar o programa;</li><li><b>Sair</b>: fecha o programa (ele volta ao reiniciar o Windows).</li></ul>
+<p><b>Emergência:</b> se o mouse ficou “preso” em outro PC, aperte <b>Ctrl + Alt + Home</b> no teclado do PC em que você está. O mouse volta na hora.</p>
+<h2 id="11-segurança-e-privacidade">11. Segurança e privacidade</h2>
+<ul><li>O código vira uma chave de criptografia. Ele nunca sai do PC em texto.</li><li>Só PCs com o mesmo código conseguem se ligar e trocar dados.</li><li>Mouse, teclado, tela, copiar/colar e arquivos vão sempre criptografados, inclusive pela ponte.</li><li>A ponte do alequizao.com só junta os PCs: não vê, não grava e não guarda nada do que passa.</li><li>Use um código difícil (8 ou mais caracteres) e não compartilhe com quem não deve acessar seus PCs.</li></ul>
+<h2 id="12-problemas-comuns">12. Problemas comuns</h2>
+<div class="tabela"><table><thead><tr><th>Problema</th><th>O que fazer</th></tr></thead><tbody><tr><td>O outro PC não aparece</td><td>Confira se o código é <b>exatamente</b> o mesmo nos dois. Veja se o programa está aberto (ícone na bandeja). Se usa outro antivírus/firewall, libere as portas 47930 (UDP), 47931 e 47933 (TCP).</td></tr><tr><td>Aparece <i>pela internet</i> com os PCs na mesma rede</td><td>Funciona assim também. Para ligação direta, confira se outro firewall/antivírus não bloqueia as portas 47931 e 47933.</td></tr><tr><td>O mouse não passa para o outro PC</td><td>Confira a ordem em <b>Posição dos PCs</b> e leve o mouse até a borda certa.</td></tr><tr><td>O mouse ficou preso no outro PC</td><td><b>Ctrl + Alt + Home</b>.</td></tr><tr><td>Arquivo não chegou</td><td>Veja se os dois PCs estão online e com <b>Pastas: Ligado</b>. Arquivos abertos em outro programa vão assim que forem fechados.</td></tr><tr><td>Apaguei sem querer</td><td>Abra a <b>Lixeira</b> do outro PC e restaure.</td></tr><tr><td>Aviso de rede <i>Pública</i></td><td>Funciona do mesmo jeito: só PCs com o mesmo código conseguem se ligar.</td></tr></tbody></table></div>
+<hr>
+<p>Desenvolvido por <b>Alequizão</b> — <a href="https://instagram.com/alequizao" target="_blank" rel="noopener">instagram.com/alequizao</a> · alequizao.dev@gmail.com</p>
+<p><a class="baixar" href="/remoto/Alequizao-Mouse-Instalador.exe?v=1.4.1" download>Baixar para Windows (grátis)</a></p>
+</main>
+<footer><a href="https://instagram.com/alequizao" target="_blank" rel="noopener">Desenvolvido por Alequizão</a> · <a href="https://github.com/alequizao/ACESSO-REMOTO-GRATIS" target="_blank" rel="noopener">Código no GitHub</a></footer>
+<script>
+/* Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao) */
+var VERSAO='1.4.1';
+setInterval(function(){fetch('/remoto/versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.versao&&j.versao!==VERSAO)location.reload()}).catch(function(){})},30000);
+</script>
+</body>
+</html>

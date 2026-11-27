@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alequizão Remoto: um mouse e teclado para vários PCs</title>
+<meta name="description" content="Alequizão Remoto: use um só mouse e teclado em vários PCs Windows na mesma mesa. Digite o mesmo código em cada PC e o mouse atravessa a borda da tela de um para o outro. Controle a tela de outro PC, copie e cole e envie arquivos entre PCs, de graça.">
+<link rel="canonical" href="https://alequizao.com/remoto/">
+<link rel="icon" href="/remoto/icone-192.png?v=1">
+<meta property="og:title" content="Alequizão Remoto"><meta property="og:description" content="Um mouse e teclado para vários PCs, ligados por um código."><meta property="og:image" content="https://alequizao.com/remoto/icone-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Alequizão Remoto","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.4.1","featureList":["Um mouse e teclado para vários PCs","Mouse atravessa a borda da tela","Controle remoto de outro PC na rede (Controlar)","Reconexão automática","Criptografia pelo código do grupo","Copiar e colar entre PCs","Pasta compartilhada por PC para enviar arquivos","Funciona pela internet","Atualização automática"],"downloadUrl":"https://alequizao.com/remoto/Alequizao-Mouse-Instalador.exe","inLanguage":"pt-BR","url":"https://alequizao.com/remoto/","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Alequizão","url":"https://instagram.com/alequizao"}}</script>
+<style>
+:root{--azul:#2563EB;--fundo:#F3F4F6;--card:#fff;--txt:#111827;--sub:#6B7280}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Poppins,system-ui,sans-serif;background:var(--fundo);color:var(--txt);padding:max(16px,env(safe-area-inset-top)) 16px 32px}
+main{max-width:720px;margin:0 auto}.card{background:var(--card);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06);padding:24px;margin-top:16px}
+header{display:flex;gap:14px;align-items:center;margin-top:16px}header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:24px;margin:0}p{line-height:1.55}.sub{color:var(--sub);margin:4px 0 0}
+.btn{display:inline-block;background:#9CA3AF;color:#fff;border-radius:12px;padding:14px 20px;font-weight:600;text-decoration:none}
+ol li{margin:8px 0}kbd{background:#E5E7EB;border-radius:6px;padding:2px 6px;font-family:ui-monospace,monospace}
+footer{text-align:center;color:var(--sub);margin-top:24px;font-size:14px}footer a{color:var(--azul);font-weight:600}
+</style>
+</head>
+<body><main>
+<header><img src="/remoto/icone-192.png?v=1" alt="Ícone do Alequizão Remoto"><div><h1>Alequizão Remoto</h1><p class="sub">Um mouse e teclado para vários PCs na mesma mesa</p></div></header>
+<section class="card"><h2>Download</h2><p>Windows 10 e 11 · versão 1.4.1 · 16 MB. Instale em cada PC da mesa.</p><a class="btn" style="background:#2563EB" href="/remoto/Alequizao-Mouse-Instalador.exe?v=1.4.1" download>Baixar para Windows</a> <a class="btn" style="background:#fff;color:#2563EB;border:2px solid #2563EB;padding:12px 18px" href="/remoto/manual/">📖 Manual de uso</a></section>
+<section class="card"><h2>Como usar</h2><ol>
+<li>Instale o Alequizão Remoto em cada PC.</li>
+<li>Digite o <b>mesmo código</b> em todos (ex.: <kbd>alequizao</kbd>). Use 8 ou mais caracteres para mais segurança.</li>
+<li>Arraste os quadrinhos para dizer qual PC fica à esquerda e qual à direita. Leve o mouse até a borda da tela e ele passa para o outro PC. O teclado vai junto.</li></ol>
+<p><b>Emergência:</b> <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Home</kbd> traz o mouse de volta para o PC onde ele está ligado.</p>
+<p><b>Sempre conectado:</b> se a rede piscar, o PC reinicia ou o Alequizão Remoto atualiza, os PCs se encontram de novo sozinhos, sem você fazer nada.</p>
+<p>Funciona na mesma rede e também com cada PC em um lugar do mundo, pela internet. O código vira uma chave que criptografa tudo e nunca sai do seu PC. A tela de login do Windows e a tela de permissão (UAC) não podem ser controladas.</p></section>
+<section class="card" id="controlar"><h2>Controlar outro PC (acesso remoto na rede)</h2>
+<p>Quer mexer no PC da outra sala sem levantar? Na tela do Alequizão Remoto, ao lado de cada PC online, aparece o botão <b>Controlar</b>. Ele abre uma janela com a tela daquele PC ao vivo: o que você faz com o mouse e o teclado nessa janela acontece lá.</p>
+<ol>
+<li>Os dois PCs precisam estar com o Alequizão Remoto ligado e com o <b>mesmo código</b>.</li>
+<li>Clique em <b>Controlar</b> no PC que você quer usar. Use <b>Tela cheia</b> para ver maior (segure <kbd>Esc</kbd> para sair).</li>
+<li>Nenhum aviso aparece na tela do outro PC. Se alguém mexer no mouse ou no teclado de lá, ela ganha a vez na hora.</li>
+<li>Clique em <b>Encerrar</b> (ou feche a janela) para parar. Se a conexão cair, a janela mostra “Reconectando…” e volta sozinha.</li></ol>
+<p>Na mesma rede a imagem vai direto de um PC para o outro (porta 47933). Em redes diferentes ela passa pela ponte do alequizao.com, sempre criptografada de PC a PC com o código do grupo: a ponte só repassa bytes que não consegue ler. A qualidade se ajusta sozinha para ficar fluida. Nesta versão vai só a tela principal, sem som.</p></section>
+<section class="card" id="arquivos"><h2>Copiar e colar e enviar arquivos entre PCs</h2>
+<p><b>Copiar e colar:</b> dê <kbd>Ctrl</kbd>+<kbd>C</kbd> num PC e <kbd>Ctrl</kbd>+<kbd>V</kbd> em qualquer outro do grupo. Vai texto e imagem (prints), na mesma rede ou pela internet.</p>
+<p><b>Pasta compartilhada de cada PC:</b> o programa cria <kbd>Downloads\Alequizão Remoto</kbd> com uma pasta para cada PC do grupo. O que você põe na pasta de um PC aparece sozinho na mesma pasta do outro lado, de qualquer tipo e tamanho, com subpastas e barra de progresso. Ex.: no PC da sala, colocou um arquivo em <kbd>Alequizão Remoto\Escritório</kbd>; ele chega no PC do escritório em <kbd>Alequizão Remoto\Sala</kbd>.</p>
+<ul><li>Também dá para arrastar arquivos para cima de um PC na tela do Alequizão Remoto.</li>
+<li>Tudo na hora, como espelho: arquivo novo ou alterado é enviado, renomear e mover acontecem igual do outro lado, e apagar apaga lá também — indo para a <b>Lixeira</b> do outro PC, para recuperar se foi engano.</li>
+<li>Tudo criptografado de PC a PC com o código do grupo. Os dois PCs precisam estar na versão 1.4.0 ou mais nova (apagar e mover pedem 1.4.1).</li></ul></section>
+<section class="card"><h2>Perguntas frequentes</h2>
+<p><b>O Alequizão Remoto é de graça?</b> Sim, é gratuito para Windows 10 e 11.</p>
+<p><b>Precisa de internet?</b> Não para usar na mesma rede. Com internet, os PCs se acham e se ligam mesmo em casas, cidades ou países diferentes, sem abrir porta no roteador: cada um faz uma conexão de saída para a ponte do alequizao.com. Primeiro tenta o caminho direto; a ponte é o plano B.</p>
+<p><b>A ponte vê o que eu faço?</b> Não. Tudo é criptografado com a chave que nasce do seu código, que nunca sai dos seus PCs.</p>
+<p><b>Dá para mandar arquivo grande?</b> Sim, de qualquer tipo. Na mesma rede vai na velocidade da rede; pela internet depende da conexão dos dois PCs.</p>
+<p><b>Tem manual?</b> Sim: o <a href="/remoto/manual/">manual de uso</a> explica cada tela, passo a passo, com imagens. O código é aberto no GitHub (projeto ACESSO REMOTO GRATIS).</p>
+<p><b>Ele atualiza sozinho?</b> Sim. Quando sai uma versão nova, todos os PCs instalados baixam, conferem e reiniciam o programa sozinhos em poucos minutos.</p></section>
+<footer><a href="https://instagram.com/alequizao" target="_blank" rel="noopener">Desenvolvido por Alequizão</a> · <a href="/remoto/manual/">Manual de uso</a> · <a href="https://github.com/alequizao/ACESSO-REMOTO-GRATIS" target="_blank" rel="noopener">Código aberto no GitHub</a></footer>
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none">Atualizando…</div>
+<script>
+/* Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao) */
+var VERSAO='1.4.1';
+setInterval(function(){fetch('/remoto/versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.versao&&j.versao!==VERSAO){var t=document.getElementById('toast');t.textContent='Nova versão disponível — atualizando…';t.style.opacity=1;setTimeout(function(){location.reload()},1200)}}).catch(function(){})},15000);
+</script>
+</main></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Controlar · Alequizão Remoto</title>
+<link rel="icon" href="/favicon.ico?v=1.4.1">
+<link rel="stylesheet" href="/app.css?v=1.4.1">
+<link rel="stylesheet" href="/remoto.css?v=1.4.1">
+</head>
+<body class="remoto">
+<header class="barra">
+  <img src="/icone.png?v=1.4.1" alt="" width="22" height="22">
+  <b id="nome">Conectando…</b>
+  <span class="badge" id="sit">● conectando</span>
+  <span class="qps" id="qps"></span>
+  <span class="espaco"></span>
+  <button type="button" class="btn mini" id="cheia" title="Tela cheia (Esc sai)">Tela cheia</button>
+  <button type="button" class="btn mini" id="sair" title="Encerrar o controle">Encerrar</button>
+</header>
+<main class="palco" id="palco">
+  <canvas id="tela" tabindex="0" aria-label="Tela do outro PC"></canvas>
+  <div class="msg" id="msg">Conectando…</div>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/remoto.js?v=1.4.1"></script>
+</body>
+</html>
