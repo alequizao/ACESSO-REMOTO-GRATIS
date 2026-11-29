@@ -3,7 +3,7 @@
  * O navegador fala com a ponte do alequizao.com por WebSocket; a ponte só repassa bytes cifrados. */
 (function () {
   'use strict';
-  var VERSAO = '1.5.2';
+  var VERSAO = '1.5.3';
   var SAL = new TextEncoder().encode('alequizao-mouse');
   var WS_URL = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/remoto/ws';
   var API = '/remoto/api/encontro.php';
@@ -161,7 +161,8 @@
         if (self.esperando) { var f = self.esperando; self.esperando = null; f(b); } else self.fila.push(b);
       };
       ws.onerror = function () { if (!ligado) falha(new Error('sem conexão com o servidor')); };
-      ws.onclose = function () { if (!ligado) falha(new Error('conexão recusada')); else self.caiu(); };
+      // espera decifrar o que já chegou: um "fim" (outro assumiu) tem de valer antes de reconectar
+      ws.onclose = function () { if (!ligado) falha(new Error('conexão recusada')); else self.receb.then(function () { self.caiu(); }); };
     });
   };
   Conexao.prototype.proximo = function (ms) {
@@ -211,7 +212,10 @@
       if (m.t === 'tela') { situacao('conectado · ' + (m.w + '×' + m.h)); aviso(''); }
       else if (m.t === 'aviso') { aviso(m.txt || ''); setTimeout(function () { aviso(''); }, 5000); }
       else if (m.t === 'bate') { self.mandar({ t: 'bate' }); }
-      else if (m.t === 'fim') { self.fechar(); situacao('o PC encerrou'); }
+      else if (m.t === 'fim') {
+        self.fechar(true); situacao('desconectado');
+        aviso((m.txt || 'O PC encerrou a conexão.') + ' Toque em ← e escolha o PC para retomar.');
+      }
     }).catch(function (e) { console.warn('remoto:', e); });
   };
   Conexao.prototype.caiu = function () {

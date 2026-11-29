@@ -314,3 +314,22 @@ def test_codificador_escala_reduzida():
     w, h = 64, 32
     r = c.proximo(w, h, w * 4, b"\x10\x20\x30\xff" * (w * h), 70, True, 0.5, 2)
     assert r[0] == "Q" and (r[3], r[4]) == (32, 16)
+
+
+async def test_mais_novo_assume_e_o_antigo_recebe_fim(servidor):
+    """1.5.3: o último que conecta fica; o anterior recebe fim com motivo (e não reconecta)."""
+    a = ClienteRemoto(CHAVE, GRUPO, "aaaaaaaaaaaa", "PRIMEIRO", "1.5.3")
+    assert await a.conectar(["127.0.0.1"], servidor.porta_real)
+    assert await esperar(lambda: servidor.ativo == "PRIMEIRO")
+    b = ClienteRemoto(CHAVE, GRUPO, "bbbbbbbbbbbb", "SEGUNDO", "1.5.3")
+    assert await b.conectar(["127.0.0.1"], servidor.porta_real)
+    assert await esperar(lambda: servidor.ativo == "SEGUNDO")
+    fim = None
+    for _ in range(20):
+        tipo, m = await a.receber()
+        if tipo == "msg" and m["t"] == "fim":
+            fim = m
+            break
+    assert fim and fim["motivo"] == "assumido" and "SEGUNDO" in fim["txt"]
+    await a.fechar()
+    await b.fechar()

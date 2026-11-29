@@ -200,7 +200,10 @@ class ServidorRemoto:
                 w.close()
             return
         if self._atual:  # um controlador por vez: o mais novo assume
-            self._mandar(self._atual, {"t": "aviso", "txt": "Outro PC assumiu o controle."})
+            # 1.5.3: "fim" com motivo → quem perdeu a vaga NÃO reconecta sozinho (antes viravam um
+            # pingue-pongue: cada um reconectava e derrubava o outro, e a conexão caía para todos)
+            self._mandar(self._atual, {"t": "fim", "motivo": "assumido",
+                                       "txt": f"{ola.get('nome') or 'Outro aparelho'} assumiu o controle deste PC."})
             self._encerrar(self._atual)
         s = _Sessao(r, w, sessao, ola)
         self._atual = s

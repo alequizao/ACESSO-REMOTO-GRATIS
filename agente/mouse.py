@@ -44,7 +44,7 @@ from ponte import PONTE  # noqa: E402
 import area as area_mod  # noqa: E402
 from compartilha import NOME_BASE, Compartilha, pasta_downloads, versao_ok  # noqa: E402
 
-VERSAO = '1.5.2'
+VERSAO = '1.5.3'
 FUNDO = '--fundo' in sys.argv
 SITE = 'https://alequizao.com/remoto'
 URL_ENCONTRO = SITE + '/api/encontro.php'
@@ -865,6 +865,7 @@ async def ponte_remota(agente, id, ws):
     agente._atualizar_ativo()
     await diz({'t': 'conectando', 'nome': nome})
     caiu_em, conectou_antes = time.monotonic(), False
+    motivo_fim = None  # 1.5.3: o PC encerrou (ex.: outro assumiu) → não reconecta
     try:
         while not fechou.is_set() and not ws.closed:
             cli = ClienteRemoto(bytes.fromhex(agente.cfg['chave']), agente.cfg['id_grupo'], agente.meu_id,
@@ -891,6 +892,10 @@ async def ponte_remota(agente, id, ws):
             async def do_pc():
                 while True:
                     tipo, dado = await cli.receber()
+                    if tipo == 'msg' and dado.get('t') == 'fim':
+                        nonlocal motivo_fim
+                        motivo_fim = str(dado.get('txt') or 'O PC encerrou a conexão.')[:200]
+                        return
                     if tipo == 'img':
                         await ws.send_bytes(dado)
                     else:
@@ -910,7 +915,7 @@ async def ponte_remota(agente, id, ws):
                     t.cancel()
                 await asyncio.shield(_fechar_cliente(cli, tarefas))
             erro = tarefas[0].exception() if not tarefas[0].cancelled() else None
-            if ws.closed:
+            if ws.closed or motivo_fim:
                 fechou.set()
             if fechou.is_set():
                 break
@@ -923,7 +928,7 @@ async def ponte_remota(agente, id, ws):
             agente.vendo.pop(id, None)
         agente._atualizar_ativo()
         try:
-            await diz({'t': 'fim', 'txt': f'Conexão com {nome} encerrada.'})
+            await diz({'t': 'fim', 'txt': motivo_fim or f'Conexão com {nome} encerrada.'})
             await ws.close()
         except Exception:
             pass
