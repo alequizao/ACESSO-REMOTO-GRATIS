@@ -3,7 +3,7 @@
  * O navegador fala com a ponte do alequizao.com por WebSocket; a ponte só repassa bytes cifrados. */
 (function () {
   'use strict';
-  var VERSAO = '1.5.3';
+  var VERSAO = '1.5.4';
   var SAL = new TextEncoder().encode('alequizao-mouse');
   var WS_URL = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/remoto/ws';
   var API = '/remoto/api/encontro.php';
@@ -212,9 +212,13 @@
       if (m.t === 'tela') { situacao('conectado · ' + (m.w + '×' + m.h)); aviso(''); }
       else if (m.t === 'aviso') { aviso(m.txt || ''); setTimeout(function () { aviso(''); }, 5000); }
       else if (m.t === 'bate') { self.mandar({ t: 'bate' }); }
-      else if (m.t === 'fim') {
-        self.fechar(true); situacao('desconectado');
-        aviso((m.txt || 'O PC encerrou a conexão.') + ' Toque em ← e escolha o PC para retomar.');
+      else if (m.t === 'fim') {  // 1.5.4: outra pessoa assumiu → fecha a tela remota, volta à lista e avisa
+        var txt = m.txt || 'O PC encerrou a conexão.';
+        self.fechar(true); if (con === self) con = null;
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        $('entrada').blur(); aviso(''); abrirLista();
+        toast(txt, 8000);
+        setTimeout(function () { alert(txt); }, 100);
       }
     }).catch(function (e) { console.warn('remoto:', e); });
   };

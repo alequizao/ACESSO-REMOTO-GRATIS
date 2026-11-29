@@ -44,7 +44,7 @@ from ponte import PONTE  # noqa: E402
 import area as area_mod  # noqa: E402
 from compartilha import NOME_BASE, Compartilha, pasta_downloads, versao_ok  # noqa: E402
 
-VERSAO = '1.5.3'
+VERSAO = '1.5.4'
 FUNDO = '--fundo' in sys.argv
 SITE = 'https://alequizao.com/remoto'
 URL_ENCONTRO = SITE + '/api/encontro.php'
@@ -928,7 +928,7 @@ async def ponte_remota(agente, id, ws):
             agente.vendo.pop(id, None)
         agente._atualizar_ativo()
         try:
-            await diz({'t': 'fim', 'txt': motivo_fim or f'Conexão com {nome} encerrada.'})
+            await diz({'t': 'fim', 'txt': motivo_fim or f'Conexão com {nome} encerrada.', 'assumido': bool(motivo_fim)})
             await ws.close()
         except Exception:
             pass

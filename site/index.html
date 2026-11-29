@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://alequizao.com/remoto/">
 <link rel="icon" href="/remoto/icone-192.png?v=1">
 <meta property="og:title" content="Alequizão Remoto"><meta property="og:description" content="Um mouse e teclado para vários PCs, ligados por um código."><meta property="og:image" content="https://alequizao.com/remoto/icone-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Alequizão Remoto","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.5.3","featureList":["Um mouse e teclado para vários PCs","Mouse atravessa a borda da tela","Controle remoto de outro PC na rede (Controlar)","Reconexão automática","Criptografia pelo código do grupo","Copiar e colar entre PCs","Pasta compartilhada por PC para enviar arquivos","Funciona pela internet","Atualização automática"],"downloadUrl":"https://alequizao.com/remoto/Alequizao-Mouse-Instalador.exe","inLanguage":"pt-BR","url":"https://alequizao.com/remoto/","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Alequizão","url":"https://instagram.com/alequizao"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Alequizão Remoto","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.5.4","featureList":["Um mouse e teclado para vários PCs","Mouse atravessa a borda da tela","Controle remoto de outro PC na rede (Controlar)","Reconexão automática","Criptografia pelo código do grupo","Copiar e colar entre PCs","Pasta compartilhada por PC para enviar arquivos","Funciona pela internet","Atualização automática"],"downloadUrl":"https://alequizao.com/remoto/Alequizao-Mouse-Instalador.exe","inLanguage":"pt-BR","url":"https://alequizao.com/remoto/","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Alequizão","url":"https://instagram.com/alequizao"}}</script>
 <style>
 :root{--azul:#2563EB;--fundo:#F3F4F6;--card:#fff;--txt:#111827;--sub:#6B7280}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Poppins,system-ui,sans-serif;background:var(--fundo);color:var(--txt);padding:max(16px,env(safe-area-inset-top)) 16px 32px}
@@ -32,7 +32,7 @@ footer{flex-direction:column;gap:10px}
 </head>
 <body><main>
 <header><img src="/remoto/icone-192.png?v=1" alt="Ícone do Alequizão Remoto"><div><h1>Alequizão Remoto</h1><p class="sub">Um mouse e teclado para vários PCs na mesma mesa</p></div></header>
-<section class="card"><h2>Download</h2><p>Windows 10 e 11 · versão 1.5.3 · 16 MB. Instale em cada PC da mesa.</p><div class="btns"><a class="btn" style="background:#2563EB" href="/remoto/Alequizao-Mouse-Instalador.exe?v=1.5.3" download>Baixar para Windows</a><a class="btn" style="background:#fff;color:#2563EB;border:2px solid #2563EB;padding:12px 18px" href="/remoto/manual/">📖 Manual de uso</a></div></section>
+<section class="card"><h2>Download</h2><p>Windows 10 e 11 · versão 1.5.4 · 16 MB. Instale em cada PC da mesa.</p><div class="btns"><a class="btn" style="background:#2563EB" href="/remoto/Alequizao-Mouse-Instalador.exe?v=1.5.4" download>Baixar para Windows</a><a class="btn" style="background:#fff;color:#2563EB;border:2px solid #2563EB;padding:12px 18px" href="/remoto/manual/">📖 Manual de uso</a></div></section>
 <section class="card"><h2>Como usar</h2><ol>
 <li>Instale o Alequizão Remoto em cada PC.</li>
 <li>Digite o <b>mesmo código</b> em todos (ex.: <kbd>alequizao</kbd>). Use 8 ou mais caracteres para mais segurança.</li>
@@ -66,7 +66,7 @@ footer{flex-direction:column;gap:10px}
 <div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none">Atualizando…</div>
 <script>
 /* Alequizão Remoto — desenvolvido por Alequizão (instagram.com/alequizao) */
-var VERSAO='1.5.3';
+var VERSAO='1.5.4';
 setInterval(function(){fetch('/remoto/versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.versao&&j.versao!==VERSAO){var t=document.getElementById('toast');t.textContent='Nova versão disponível — atualizando…';t.style.opacity=1;setTimeout(function(){location.reload()},1200)}}).catch(function(){})},15000);
 </script>
 </main></body></html>

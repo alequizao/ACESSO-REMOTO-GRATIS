@@ -1,6 +1,6 @@
 // Alequizão Remoto — janela de controle remoto. Desenvolvido por Alequizão (instagram.com/alequizao)
 'use strict';
-var VERSAO = '1.5.3';
+var VERSAO = '1.5.4';
 var $ = function (id) { return document.getElementById(id); };
 var id = location.pathname.split('/').pop();
 var cv = $('tela'), cx = cv.getContext('2d');
@@ -70,7 +70,13 @@ function conectar() {
     }
     else if (m.t === 'aviso') toast(m.txt);
     else if (m.t === 'erro') { encerrado = true; sit('erro', false); msg(m.txt); toast(m.txt, 'erro'); }
-    else if (m.t === 'fim') { encerrado = true; terminou(m.txt); }
+    else if (m.t === 'fim') {
+      encerrado = true; terminou(m.txt);
+      if (m.assumido) {  // 1.5.4: outra pessoa assumiu este PC → avisa e fecha a janela
+        sit('desconectado', false); msg(m.txt);
+        setTimeout(function () { alert(m.txt + '\n\nEsta janela será fechada.'); try { ws.close(); } catch (e) {} window.close(); }, 50);
+      }
+    }
   };
   ws.onclose = function () {
     if (encerrado) return;
@@ -175,7 +181,7 @@ try { new ResizeObserver(ajustar).observe($('palco')); } catch (e) {}
 setInterval(ajustar, 1000);
 
 // atualização forçada: se o programa deste PC foi atualizado, a janela do Controlar recarrega sozinha
-var VERSAO = '1.5.3';
+var VERSAO = '1.5.4';
 setInterval(function () {
   fetch('/api/estado', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (e) {
     if (e && e.versao && e.versao !== VERSAO) { toast('Atualizado para a versão ' + e.versao + ' ✓ Recarregando…', 'ok'); setTimeout(function () { location.reload(); }, 1200); }

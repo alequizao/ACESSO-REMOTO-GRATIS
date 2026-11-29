@@ -1,3 +1,4 @@
+import time
 """Ponte pela VPS: dois PCs sem caminho direto (outra rede) se ligam pela ponte, cifrado de PC a PC."""
 import asyncio
 import importlib.util
@@ -69,8 +70,11 @@ async def test_ausente_na_ponte(ponte):
 
 async def test_controle_remoto_pela_ponte(ponte):
     class Cap:
+        largura, altura = 64, 32
         def __init__(self, *a, **k): pass
         def quadro(self, *a, **k): return None
+        def pegar(self, espera_ms=100): time.sleep(0.02); return None
+        def ultimo(self): return None
         def fechar(self): pass
     srv = ServidorRemoto(CHAVE, GRUPO, "bbbbbbbbbbbb", "B", "1.3.0", 0, host="127.0.0.1",
                          fabrica_captura=Cap, injetor=object(), ponte=ponte)
@@ -94,8 +98,11 @@ async def test_navegador_pelo_websocket(ponte):
     pytest.importorskip("aiohttp")
 
     class Cap:
+        largura, altura = 64, 32
         def __init__(self, *a, **k): pass
         def quadro(self, *a, **k): return None
+        def pegar(self, espera_ms=100): time.sleep(0.02); return None
+        def ultimo(self): return None
         def fechar(self): pass
 
     class Inj:
